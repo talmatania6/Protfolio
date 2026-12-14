@@ -260,6 +260,60 @@ const cases = defineCollection({
       techOutput: z.string().optional(),
     }).optional(),
 
+    /** Scored-quiz breakdown plus the client's change request (Poly Coffee House). */
+    scoring: z.object({
+      rows: z.array(z.object({
+        decision: z.string(),
+        type: z.string(),
+        tests: z.string(),
+        points: z.string(),
+      })),
+      passRule: z.string(),
+      clientQuote: z.string(),
+      /** inline HTML */
+      clientResponse: z.string(),
+    }).optional(),
+
+    /** Stuck File: one card per room in the layer → room → action map. */
+    rooms: z.array(z.object({
+      code: z.string(),
+      layer: z.string(),
+      place: z.string(),
+      /** inline HTML */
+      action: z.string(),
+      image: z.string(),
+    })).optional(),
+
+    /** A design-review section: intro plus finding → change cards. */
+    iteration: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+      /** inline HTML */
+      body: z.string(),
+      findings: z.array(z.object({
+        title: z.string(),
+        finding: z.string(),
+        change: z.string(),
+      })),
+      takeaway: z.string().optional(),
+    }).optional(),
+
+    /** AI production and development section with icon cards. */
+    aiProduction: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+      /** inline HTML */
+      body: z.string(),
+      cards: z.array(iconCard),
+    }).optional(),
+
+    closingReflection: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+      /** inline HTML */
+      body: z.string(),
+    }).optional(),
+
   }),
 });
 

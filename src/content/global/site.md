@@ -4,7 +4,7 @@ email: talmatania6@gmail.com
 linkedin: https://www.linkedin.com/in/tal-matania-2b0504354/
 behance: https://www.behance.net/TalMataniaDesigns
 cv: /assets/Tal-Matania-CV.pdf
-themeColor: "#fdfcf8"
+themeColor: "#f7f7f7"
 
 # The two-letter monogram in the header. The second letter is the orange one.
 brand:

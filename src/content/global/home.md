@@ -31,6 +31,50 @@ projects:
     A curated look at interactive learning games, clinical microlearning
     companions, and AI-powered educational systems.
   items:
+    - href: /cases/stuck-file/
+      ariaLabel: Stuck File Case Study
+      delay: 1
+      gradient: ["#141a22", "#0a0d12"]
+      previewImage: /assets/projects/stuck-file/01-hub.webp
+      badge: 3D Escape Room · AI-Built
+      cornerEmoji: "🔐"
+      emojiRow: 🧩 🌐 🤖
+      previewTitle: Stuck File
+      previewBlurb: A 3D escape room for the seven layers of the OSI model.
+      footerLeft: Claude Code + Gemini
+      footerRight: Game-Based Learning
+      tags:
+        - { label: Generative AI Workflow, highlight: true }
+        - { label: Game-Based Learning }
+        - { label: High-School Learners }
+      title: "Stuck File: An OSI Escape Room"
+      description: >-
+        A browser-based 3D escape room in which high-school teams repair seven
+        network layers in 30 minutes, each puzzle asking them to do that
+        layer's job. Designed and built with five generative AI tools.
+
+    - href: /cases/poly-coffee-house/
+      ariaLabel: Poly Coffee House Case Study
+      delay: 2
+      gradient: ["#f2c230", "#d9a514"]
+      previewImage: /assets/projects/poly-coffee-house/shutter.webp
+      badge: Microlearning · SCORM
+      cornerEmoji: "☕"
+      emojiRow: 🧾 💬 ✅
+      previewTitle: Poly Coffee House
+      previewBlurb: A 10-minute module for new coffee-counter staff.
+      footerLeft: Claude Code + Moodle
+      footerRight: Scenario-Based Learning
+      tags:
+        - { label: SCORM 1.2 · Moodle, highlight: true }
+        - { label: Frontline Onboarding }
+        - { label: AI-Assisted Development }
+      title: "Poly Coffee House: Take the Order, Don't Guess"
+      description: >-
+        A mobile-first microlearning module that teaches new counter staff to
+        ask instead of guess, check for allergies and read the order back. One
+        scored scenario, with name, answers and pass status reported to Moodle.
+
     - href: /cases/my-first-shift/
       ariaLabel: My First Shift Case Study
       delay: 1
@@ -188,7 +232,7 @@ about:
   body: >-
     I’m an Instructional Designer and Learning Technologies student who loves turning complex content into clear, engaging, and interactive learning experiences.<br><br>My work sits at the intersection of instructional strategy, visual design, and development. I enjoy taking a project from content analysis and concept through design, build, and delivery.<br><br>I currently work as an Instructional Designer at Rambam Medical Center, where I create digital learning experiences for clinical environments and combine instructional thinking, AI tools, and hands-on development to make learning practical and accessible.
   offScreen: "Pilates, good design, and an ongoing search for the perfect Asian dish :)"
-  image: "/assets/about/profile-tal.jpeg"
+  image: "/assets/about/profile-tal-portrait.webp"
 
 toolkit:
   eyebrow: Capabilities
@@ -197,13 +241,13 @@ toolkit:
   groups:
     - icon: "🎯"
       title: Learning & Media
-      tools: [Articulate Storyline, Genially, Camtasia, HeyGen]
+      tools: [Articulate Storyline, Genially, Camtasia, HeyGen, Higgsfield]
     - icon: "🎨"
       title: Design
       tools: [Figma, Adobe Illustrator, Canva]
     - icon: "💻"
       title: Development
-      tools: [Unity, C#, HTML, JavaScript, Antigravity]
+      tools: [Unity, C#, HTML, JavaScript, Antigravity, Claude]
 
 cvBanner:
   heading: Let's build something great.

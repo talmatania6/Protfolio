@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import { toolChips, glanceKind } from '../../data/glance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const entry = await getEntry('cases', 'learning-game-generator');
@@ -89,10 +90,10 @@ const { meta, breadcrumb, tags, hero, subnav, glance, nextCase } = entry.data;
     <div class="at-a-glance-grid">
       {
         glance.map((card, index) => (
-          <article class="at-a-glance-card reveal" data-delay={index + 1}>
+          <article class="at-a-glance-card glance-card reveal" data-kind={glanceKind(card.title)} data-delay={index + 1}>
             <span class="glance-icon" aria-hidden="true">{card.icon}</span>
             <h3>{card.title}</h3>
-            <p set:html={card.body} />
+            {card.title === 'Tools' ? (<ul class="glance-chips">{toolChips(card.body).map((tool) => <li>{tool}</li>)}</ul>) : (<p set:html={card.body} />)}
           </article>
         ))
       }
@@ -241,9 +242,11 @@ const { meta, breadcrumb, tags, hero, subnav, glance, nextCase } = entry.data;
       </div>
 
       <div class="split-visual-frame large-media-frame reveal" data-delay="1">
-        <video style="width: 100%; display: block; border-radius: 12px;" controls preload="metadata" playsinline>
-          <source src="/assets/projects/plane-it-right/DraggingRight.mp4" type="video/mp4" />
-        </video>
+        <div class="laptop">
+          <video style="width: 100%; display: block; border-radius: 8px;" controls preload="metadata" playsinline>
+            <source src="/assets/projects/plane-it-right/DraggingRight.mp4" type="video/mp4" />
+          </video>
+        </div>
       </div>
     </div>
   </section>
@@ -334,7 +337,7 @@ const { meta, breadcrumb, tags, hero, subnav, glance, nextCase } = entry.data;
           <p style="font-size: 1.1rem; line-height: 1.65; color: var(--ink-muted);">C# server-side logic and API handling for creating, editing, publishing, duplicating, and managing learning games in the authoring environment. This includes communicating with an API to generate and process the AI-suggested text items.</p>
         </div>
         <div class="split-visual-frame large-media-frame">
-          <div class="zoomable-container" style="width: 100%;">
+          <div class="zoomable-container laptop" style="width: 100%;">
             <img src="/assets/projects/plane-it-right/plane-it-right-editor-backend.png" alt="Authoring System Backend" class="zoomable-image" tabindex="0" aria-label="Zoom image" style="width: 100%; border-radius: 12px; display: block;" />
             <button class="zoom-button" aria-label="Zoom image" tabindex="-1">🔍</button>
           </div>
@@ -348,7 +351,7 @@ const { meta, breadcrumb, tags, hero, subnav, glance, nextCase } = entry.data;
           <p style="font-size: 1.1rem; line-height: 1.65; color: var(--ink-muted);">Building the player-facing game environment in Unity, including the scene, visual structure, interactive elements, and gameplay flow.</p>
         </div>
         <div class="split-visual-frame large-media-frame">
-          <div class="zoomable-container" style="width: 100%;">
+          <div class="zoomable-container laptop" style="width: 100%;">
             <img src="/assets/projects/plane-it-right/plane-it-right-unity-development.png" alt="Unity Development" class="zoomable-image" tabindex="0" aria-label="Zoom image" style="width: 100%; border-radius: 12px; display: block;" />
             <button class="zoom-button" aria-label="Zoom image" tabindex="-1">🔍</button>
           </div>
@@ -362,7 +365,7 @@ const { meta, breadcrumb, tags, hero, subnav, glance, nextCase } = entry.data;
           <p style="font-size: 1.1rem; line-height: 1.65; color: var(--ink-muted);">Programming the gameplay logic in C#, including content handling, sorting behavior, feedback, and dynamic interaction.</p>
         </div>
         <div class="split-visual-frame large-media-frame">
-          <div class="zoomable-container" style="width: 100%;">
+          <div class="zoomable-container laptop" style="width: 100%;">
             <img src="/assets/projects/plane-it-right/plane-it-right-player-game-logic.png" alt="Player Game Logic" class="zoomable-image" tabindex="0" aria-label="Zoom image" style="width: 100%; border-radius: 12px; display: block;" />
             <button class="zoom-button" aria-label="Zoom image" tabindex="-1">🔍</button>
           </div>

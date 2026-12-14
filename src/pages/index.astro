@@ -8,6 +8,89 @@ const { meta, hero, projects, philosophy, process, about, toolkit } = home.data;
 
 const site = await getEntry('site', 'site');
 if (!site) throw new Error('Missing src/content/global/site.md');
+
+// Headings render as "<sans words> <italic serif last word>" (styling only;
+// the words themselves come straight from the content files).
+const splitHeading = (text: string) => {
+  const words = text.trim().split(' ');
+  return { lead: words.slice(0, -1).join(' '), last: words.at(-1) ?? '' };
+};
+const projectsHeading = splitHeading(projects.heading);
+const aboutHeading = splitHeading(about.heading);
+
+// 3×3×3 cube for the hero. Each cubie gets a random "fly-away" vector that the
+// scroll script scales from 0 (assembled) to 1 (exploded).
+const rand = (seed: number) => {
+  const x = Math.sin(seed * 9301 + 49297) * 233280;
+  return x - Math.floor(x);
+};
+const faces = [
+  { name: 'front', axis: 'z', dir: 1 },
+  { name: 'back', axis: 'z', dir: -1 },
+  { name: 'right', axis: 'x', dir: 1 },
+  { name: 'left', axis: 'x', dir: -1 },
+  { name: 'top', axis: 'y', dir: -1 },
+  { name: 'bottom', axis: 'y', dir: 1 },
+];
+const cubies: { style: string; faces: { name: string; outer: boolean }[] }[] = [];
+let n = 0;
+for (const x of [-1, 0, 1]) {
+  for (const y of [-1, 0, 1]) {
+    for (const z of [-1, 0, 1]) {
+      n += 1;
+      const pos = { x, y, z } as Record<string, number>;
+      const fx = Math.round(x * 260 + (rand(n) - 0.5) * 420);
+      const fy = Math.round(y * 220 + (rand(n + 40) - 0.5) * 380);
+      const fz = Math.round(z * 120 + (rand(n + 80) - 0.5) * 160 - 120);
+      const spin = Math.round(120 + rand(n + 120) * 300) * (rand(n + 160) > 0.5 ? 1 : -1);
+      cubies.push({
+        style: `--x:${x};--y:${y};--z:${z};--fx:${fx}px;--fy:${fy}px;--fz:${fz}px;--spin:${spin}deg;`,
+        faces: faces.map((f) => ({ name: f.name, outer: pos[f.axis] === f.dir })),
+      });
+    }
+  }
+}
+
+// Pixel heart for the "Off screen" corner: every cell starts scattered and
+// slides into place as the section scrolls into view.
+const heartRows = [
+  '.XXX...XXX.',
+  'XXXXX.XXXXX',
+  'XXXXXXXXXXX',
+  'XXXXXXXXXXX',
+  '.XXXXXXXXX.',
+  '..XXXXXXX..',
+  '...XXXXX...',
+  '....XXX....',
+  '.....X.....',
+];
+const heartCells: { style: string; lime: boolean }[] = [];
+let cellSeed = 300;
+heartRows.forEach((row, gy) => {
+  [...row].forEach((ch, gx) => {
+    if (ch !== 'X') return;
+    cellSeed += 1;
+    const sx = Math.round((rand(cellSeed) - 0.5) * 900);
+    const sy = Math.round((rand(cellSeed + 7) - 0.5) * 520 + 160);
+    const sr = Math.round((rand(cellSeed + 13) - 0.5) * 540);
+    heartCells.push({
+      style: `--gx:${gx};--gy:${gy};--sx:${sx}px;--sy:${sy}px;--sr:${sr}deg;`,
+      lime: gx === 7 && gy === 2,
+    });
+  });
+});
+
+// Small lavender cubes that drift behind the page as you scroll.
+const floaters = [
+  { top: '108vh', left: '5%', size: 46, speed: 0.18, delay: 0 },
+  { top: '128vh', left: '90%', size: 64, speed: 0.32, delay: -4 },
+  { top: '175vh', left: '94%', size: 30, speed: 0.12, delay: -9 },
+  { top: '220vh', left: '3%', size: 56, speed: 0.26, delay: -2 },
+  { top: '290vh', left: '91%', size: 40, speed: 0.2, delay: -6 },
+  { top: '350vh', left: '6%', size: 34, speed: 0.15, delay: -11 },
+  { top: '420vh', left: '88%', size: 58, speed: 0.3, delay: -3 },
+  { top: '480vh', left: '9%', size: 42, speed: 0.22, delay: -7 },
+];
 ---
 
 <BaseLayout
@@ -18,97 +101,107 @@ if (!site) throw new Error('Missing src/content/global/site.md');
   ogDescription={meta.ogDescription}
   ogImage={meta.ogImage}
 >
-  <!-- HERO SECTION (100VH FULL VIEWPORT HEIGHT, LEFT-ALIGNED) -->
-  <section class="hero wrap" aria-labelledby="hero-name">
-    <div class="hero-inner">
-      <!-- Subtle Floating Abstract Background Shapes -->
-      <span class="floating-shape shape-1" aria-hidden="true">✦</span>
-      <span class="floating-shape shape-2" aria-hidden="true">✧</span>
-      <span class="floating-shape shape-3" aria-hidden="true">+</span>
-      <span class="floating-shape shape-4" aria-hidden="true">✢</span>
-
-      <div class="reveal" style="display: flex; flex-direction: column; padding-bottom: 2rem;">
-        <div class="hero-kicker-badge" style="margin-bottom: 1.5rem;">
-          <span class="pill-badge" style="font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.5rem 1rem; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.03);">OPEN TO INSTRUCTIONAL DESIGN & LEARNING TECH OPPORTUNITIES</span>
+  <!-- Floating cubes (decorative, behind everything) -->
+  <div class="cube-field" aria-hidden="true" data-cube-field>
+    {floaters.map((f, i) => (
+      <div class={i % 3 === 1 ? 'floater floater-white' : 'floater'} data-speed={f.speed} style={`top:${f.top};left:${f.left};--fs:${f.size}px;`}>
+        <div class="mini-cube" style={`animation-delay:${f.delay}s;`}>
+          {faces.map((face) => <span class={`mf mf-${face.name}`}></span>)}
         </div>
+      </div>
+    ))}
+  </div>
 
-        <h1 id="hero-name" class="hero-name" style="margin-bottom: 0.15rem; line-height: 1.1;">
-          <span class="marker-underline">Tal Matania</span>
+  <!-- HERO -->
+  <section class="hero cs-hero" aria-labelledby="hero-title" data-hero>
+    <div class="wrap cs-hero-inner">
+      <div class="cs-hero-copy" data-hero-copy>
+        <h1 id="hero-title" class="hero-name cs-headline reveal">
+          <span class="cs-line"><span class="cs-sans">Designing</span> <em class="cs-serif">learning</em></span>
+          <span class="cs-line"><span class="cs-sans">Experiences</span></span>
         </h1>
-        
-        <h2 class="hero-role-title" style="margin-bottom: 1rem; line-height: 1.35; color: var(--ink);">
-          I’m an <span style="color: var(--orange);">Instructional Designer</span><br/>
-          & <span style="color: var(--orange);">Learning Technologies</span> student.
-        </h2>
 
-        <div class="hero-value-prop">
-          <p style="font-size: 1.25rem; line-height: 1.6; max-width: 700px; margin: 0; color: var(--ink-muted);">
-            I design learning experiences that connect instructional thinking with visual design and hands-on development.
-          </p>
+        <div class="cs-intro reveal" data-delay="1">
+          <img class="cs-avatar" src="/assets/about/profile-tal-headshot.webp" alt="" width="92" height="92" decoding="async" />
+          <div>
+            <p class="cs-hello">
+              Hi! I’m <strong>Tal Matania</strong>, an Instructional Designer &amp; Learning Technologies student who connects instructional thinking with visual design and hands-on development.
+            </p>
+            <a class="button button-primary cs-cta" href="#projects">
+              See My Work <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
+      </div>
 
-        <div class="hero-actions" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
-          <a class="button button-primary" href="#projects">
-            See My Work <span aria-hidden="true">↓</span>
-          </a>
+      <div class="cube-stage" aria-hidden="true" data-cube-stage>
+        <div class="rubik" data-rubik>
+          {cubies.map((c) => (
+            <div class="cubie" style={c.style}>
+              {c.faces.map((f) => <span class={`cf cf-${f.name}${f.outer ? '' : ' cf-in'}`}></span>)}
+            </div>
+          ))}
         </div>
+        <div class="cube-shadow"></div>
       </div>
     </div>
   </section>
 
-  <!-- 01 / FEATURED PROJECTS (2-COLUMN RECTANGULAR GRID) -->
-  <section class="section wrap" id="projects" aria-labelledby="projects-heading">
-    <div class="section-heading reveal">
-      <p class="eyebrow">{projects.eyebrow}</p>
-      <h2 id="projects-heading"><Fragment set:html={projects.heading} /><span>.</span></h2>
-      <p class="hook" set:html={projects.hook} />
+  <!-- FEATURED PROJECTS -->
+  <section class="section wrap cs-section" id="projects" aria-labelledby="projects-heading">
+    <div class="cs-head reveal">
+      <p class="eyebrow cs-chip">{projects.eyebrow}</p>
+      <h2 id="projects-heading" class="cs-title">
+        {projectsHeading.lead} <em>{projectsHeading.last}</em><span class="cs-dot">.</span>
+      </h2>
+      <p class="hook cs-hook" set:html={projects.hook} />
     </div>
 
-    <div class="projects-grid-2col">
+    <div class="grid-floor" aria-hidden="true"></div>
+    <div class="cs-grid">
       {
-        projects.items.map((project) => (
-          <article class="project-card-rectangular reveal" data-delay={project.delay}>
-            <a class="card-preview-frame" href={project.href} aria-label={project.ariaLabel} style={`position: relative; overflow: hidden; background: linear-gradient(135deg, ${project.gradient[0]} 0%, ${project.gradient[1]} 100%);`}>
-              {project.previewImage ? (
-                <img src={project.previewImage} alt="" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
-              ) : (
-                <div
-                  style="position: relative; z-index: 1; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 1.75rem; color: #fff;"
-                >
-                  <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <span class="pill-badge dark">{project.badge}</span>
-                    <span style="font-size: 1.4rem;">{project.cornerEmoji}</span>
-                  </div>
-                  <div>
-                    <div style="font-size: 2.5rem; margin-bottom: 0.35rem;">{project.emojiRow}</div>
-                    <div style="font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: #ffffff;">
-                      {project.previewTitle}
+        projects.items.map((project, index) => (
+          <article class="cs-card reveal" data-delay={project.delay} data-tilt>
+            <a class="cs-card-media" href={project.href} aria-label={project.ariaLabel} tabindex="-1">
+              <div class="cs-card-frame" style={`background: linear-gradient(135deg, ${project.gradient[0]} 0%, ${project.gradient[1]} 100%);`}>
+                {project.previewImage ? (
+                  <img src={project.previewImage} alt="" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+                ) : (
+                  <div class="cs-fallback">
+                    <div class="cs-fallback-top">
+                      <span class="pill-badge dark">{project.badge}</span>
+                      <span style="font-size: 1.4rem;">{project.cornerEmoji}</span>
                     </div>
-                    <p
-                      style="font-size: 0.95rem; color: rgba(255,255,255,0.7); margin: 0.25rem 0 0;"
-                      set:html={project.previewBlurb}
-                    />
+                    <div>
+                      <div style="font-size: 2.5rem; margin-bottom: 0.35rem;">{project.emojiRow}</div>
+                      <div class="cs-fallback-title">{project.previewTitle}</div>
+                      <p set:html={project.previewBlurb} />
+                    </div>
+                    <div class="cs-fallback-foot">
+                      <span>{project.footerLeft}</span>
+                      <span>{project.footerRight}</span>
+                    </div>
                   </div>
-                  <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: rgba(255,255,255,0.6); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.65rem;">
-                    <span>{project.footerLeft}</span>
-                    <span>{project.footerRight}</span>
-                  </div>
-                </div>
-              )}
+                )}
+              </div>
             </a>
-            <div class="card-content-area">
-              <div>
-                <div class="card-tags">
-                  {
-                    project.tags.map((tag) => (
-                      <span class={tag.highlight ? 'tag-pill-sm highlight' : 'tag-pill-sm'}>
-                        {tag.label}
-                      </span>
-                    ))
-                  }
-                </div>
-                <h3><a href={project.href} set:html={project.title} /></h3>
-                <p set:html={project.description} />
+            <div class="cs-card-body">
+              <div class="cs-card-top">
+                <span class="cs-card-badge">{project.badge}</span>
+                <span class="cs-card-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </span>
+              </div>
+              <h3><a href={project.href} set:html={project.title} /></h3>
+              <p class="cs-card-desc" set:html={project.description} />
+              <div class="card-tags">
+                {
+                  project.tags.map((tag) => (
+                    <span class={tag.highlight ? 'tag-pill-sm highlight' : 'tag-pill-sm'}>
+                      {tag.label}
+                    </span>
+                  ))
+                }
               </div>
               <a class="card-cta-link" href={project.href}>
                 View Case Study <span aria-hidden="true">→</span>
@@ -120,94 +213,44 @@ if (!site) throw new Error('Missing src/content/global/site.md');
     </div>
   </section>
 
-  <!-- 04 / ABOUT ME & TOOLKIT -->
-  <section class="section wrap" id="about" aria-labelledby="about-title">
-    <div class="split-layout" style="align-items: flex-start; gap: 4rem;">
-      <!-- Left: Portrait Frame -->
-      <div class="split-visual-frame reveal" style="background: transparent; border: none; padding: 0;">
-        <div style="position: sticky; top: 100px;">
-          <img 
-            src={about.image} 
-            alt="Tal Matania" 
-            style="width: 100%; border-radius: var(--radius-md, 14px); object-fit: cover; box-shadow: 0 10px 40px rgba(0,0,0,0.05);"
-          />
-        </div>
+  <!-- ABOUT ME & TOOLKIT -->
+  <section class="section wrap cs-section" id="about" aria-labelledby="about-title">
+    <div class="cs-head reveal">
+      <p class="eyebrow cs-chip">{about.eyebrow}</p>
+      <h2 id="about-title" class="cs-title">
+        {aboutHeading.lead} <em>{aboutHeading.last}</em><span class="cs-dot">.</span>
+      </h2>
+    </div>
+
+    <div class="cs-about">
+      <div class="cs-polaroid reveal">
+        <img src={about.image} alt="Tal Matania" loading="lazy" decoding="async" />
+        <span class="cs-tape" aria-hidden="true"></span>
       </div>
-      
-      <!-- Right: Story & Toolkit -->
-      <div class="split-text-block reveal" data-delay="1" style="max-width: 650px;">
-        <p class="eyebrow">{about.eyebrow}</p>
-        <h2 id="about-title"><Fragment set:html={about.heading} /><span>.</span></h2>
-        
-        <div style="margin-bottom: 2rem;">
-          <h3 style="font-family: 'Caveat', cursive; font-size: 2.2rem; color: var(--orange); margin-bottom: 1.5rem; font-weight: 500;">
-            {about.greeting}
-          </h3>
-          <p style="font-size: 1.1rem; line-height: 1.7; color: var(--ink-muted); margin-bottom: 0;" set:html={about.body} />
+
+      <div class="cs-about-text reveal" data-delay="1">
+        <h3 class="cs-greeting">{about.greeting}</h3>
+        <p class="cs-about-body" set:html={about.body} />
+      </div>
+    </div>
+
+    <div class="cs-offscreen reveal">
+      <div class="offscreen-copy">
+        <span class="offscreen-plant" aria-hidden="true">🪴</span>
+        <h3 class="offscreen-title">Off <em>screen.</em></h3>
+        <p class="offscreen-text">{about.offScreen}</p>
+        <ul class="offscreen-tiles" aria-hidden="true">
+          <li class="offscreen-tile"><span>🧘‍♀️</span>Pilates</li>
+          <li class="offscreen-tile"><span>🎨</span>Good design</li>
+          <li class="offscreen-tile"><span>🍜</span>Asian food</li>
+        </ul>
+      </div>
+      <div class="offscreen-heart">
+        <div class="pixel-heart" aria-hidden="true" data-heart>
+          {heartCells.map((cell) => <span class={cell.lime ? 'px lime' : 'px'} style={cell.style}></span>)}
         </div>
-          
-        <!-- Toolkit -->
-        <div style="margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line, rgba(26,26,26,0.1));">
-          <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 2rem; letter-spacing: -0.02em;">{toolkit.heading}</h3>
-          
-          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
-            {toolkit.groups.map((group: any) => (
-              <div>
-                <p style="font-size: 0.85rem; font-weight: 800; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.5rem;">
-                  <span>{group.icon}</span> {group.title}
-                </p>
-                <ul class="tool-pill-list">
-                  {group.tools.map((tool: any) => (
-                    <li>{tool}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-          
-        <!-- Off Screen Note -->
-        <div style="margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: rgba(246, 241, 235, 0.6); border-radius: 12px; border: 1px solid var(--line, rgba(26,26,26,0.05)); display: flex; align-items: flex-start; gap: 0.75rem;">
-          <span style="font-size: 1.2rem; margin-top: 0.1rem;" aria-hidden="true">🪴</span>
-          <p style="font-size: 0.95rem; line-height: 1.6; color: var(--ink-muted); margin: 0;">
-            <strong style="font-family: 'Caveat', cursive; font-size: 1.45rem; color: var(--orange); font-weight: 600; margin-right: 0.25rem;">Off screen:</strong>
-            {about.offScreen}
-          </p>
-        </div>
+        <span class="offscreen-love" aria-hidden="true">made with ♥</span>
       </div>
     </div>
   </section>
-
-
-
-  <style>
-    /* SPLIT LAYOUT FOR ABOUT ME */
-    .split-layout {
-      display: flex;
-      flex-direction: column;
-      gap: 3rem;
-    }
-    .split-text-block {
-      flex: 1;
-    }
-    .split-visual-frame {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-    @media (min-width: 900px) {
-      .split-layout {
-        flex-direction: row;
-        gap: 5rem;
-        align-items: flex-start;
-      }
-      .split-visual-frame {
-        flex: 0 0 35%; /* Portrait takes ~1/3 of the screen width */
-      }
-      .split-text-block {
-        flex: 1;       /* Text takes the remaining space */
-      }
-    }
-  </style>
 </BaseLayout>

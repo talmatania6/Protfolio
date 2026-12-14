@@ -1,0 +1,817 @@
+---
+import { getEntry } from 'astro:content';
+import { toolChips, glanceKind } from '../../data/glance';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const caseEntry = await getEntry('cases', 'stuck-file');
+if (!caseEntry) {
+  throw new Error('Case study not found: stuck-file');
+}
+
+const {
+  meta,
+  breadcrumb,
+  tags,
+  subnav,
+  glance,
+  hero,
+  problem,
+  challenge,
+  learningSolution,
+  contentStrategy,
+  rooms,
+  experience,
+  iteration,
+  aiProduction,
+  closingReflection: reflection,
+  nextCase,
+} = caseEntry.data;
+
+const liveUrl = 'https://hakovetz-hatakua.netlify.app/';
+const media = '/assets/projects/stuck-file';
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  ogType="article"
+  ogTitle={meta.ogTitle}
+  ogDescription={meta.ogDescription}
+  ogImage={meta.ogImage}
+>
+  <!-- CASE HERO HEADER -->
+  <header class="wrap" id="overview" aria-labelledby="case-title" style="padding-top: 2.5rem; text-align: left;">
+    <div class="hero-split-layout">
+      <div class="hero-split-text reveal">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom: 2.5rem;">
+          <a href="/">← Portfolio</a>
+          <span class="separator">/</span>
+          <span>{breadcrumb}</span>
+        </nav>
+
+        <div class="card-tags" style="margin-bottom: 1.5rem;">
+          {tags.map((tag) => (
+            <span class={tag.highlight ? 'tag-pill-sm highlight' : 'tag-pill-sm'}>{tag.label}</span>
+          ))}
+        </div>
+
+        <h1 class="hero-name" id="case-title" style="font-size: clamp(2.8rem, 5vw, 4.5rem); margin-bottom: 0.75rem;">
+          {hero.title}<span>.</span>
+        </h1>
+
+        <p class="hero-role-title" style="font-size: clamp(1.15rem, 2vw, 1.5rem); color: var(--ink-muted); font-weight: 600; margin-bottom: 1.5rem;">
+          {hero.tagline}
+        </p>
+
+        <p class="hero-value-prop" style="margin-inline: 0; max-width: 820px; font-size: 1.15rem; line-height: 1.6; margin-bottom: 2.5rem;" set:html={hero.valueProp} />
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a class="button button-primary" href={liveUrl} target="_blank" rel="noopener noreferrer">
+            Play the Escape Room <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-ghost" href="#tour">
+            Watch the Tour <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--ink-muted);">In Hebrew · Desktop browser · About 30 minutes</p>
+      </div>
+
+      <div class="hero-split-visual reveal" data-delay="1">
+        <div class="case-media-frame hero-frame">
+          <img src={`${media}/01-hub.webp`} alt="The central hall of Stuck File: a circular room with seven layer doors and Ping, the holographic guide" class="case-media" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- IN-PAGE STICKY SUBNAV -->
+  <nav class="case-subnav" aria-label="Case study navigation">
+    <div class="wrap">
+      <ul class="case-subnav-list custom-subnav">
+        {subnav.map((item, index) => (
+          <li>
+            <a href={item.href} class={index === 0 ? 'is-active' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+
+  <!-- AT A GLANCE -->
+  <section class="wrap at-a-glance-section" aria-labelledby="glance-heading">
+    <h2 id="glance-heading" class="sr-only">Project At A Glance</h2>
+    <div class="at-a-glance-grid">
+      {glance.map((card, index) => (
+        <article class="at-a-glance-card glance-card reveal" data-kind={glanceKind(card.title)} data-delay={index + 1}>
+          <span class="glance-icon" aria-hidden="true">{card.icon}</span>
+          <h3>{card.title}</h3>
+          {card.title === 'Tools' ? (<ul class="glance-chips">{toolChips(card.body).map((tool) => <li>{tool}</li>)}</ul>) : (<p set:html={card.body} />)}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- GAMEPLAY TOUR -->
+  <section class="wrap" id="tour" aria-label="Gameplay tour" style="padding-top: 3.5rem;">
+    <div class="case-media-frame reveal">
+      <video class="case-video" controls playsinline muted loop preload="metadata" poster={`${media}/gameplay-tour-poster.jpg`}>
+        <source src={`${media}/gameplay-tour.mp4`} type="video/mp4" />
+      </video>
+    </div>
+    <p class="media-caption">A 35-second tour of the hall, the rooms and the victory screen.</p>
+  </section>
+
+  <!-- THE PROBLEM -->
+  {problem && (
+    <section class="wrap section" id="problem" aria-labelledby="problem-heading" style="padding-top: 4rem;">
+      <div class="split-alternating">
+        <div class="split-text-block reveal" style="max-width: 650px;">
+          <p class="eyebrow">{problem.eyebrow}</p>
+          <h2 id="problem-heading">{problem.heading}<span>.</span></h2>
+          <p style="font-size: 1.15rem; line-height: 1.65; margin-bottom: 1.5rem; color: var(--ink-muted);" set:html={problem.context} />
+          <p style="font-size: 1.1rem; line-height: 1.65;" set:html={problem.body} />
+        </div>
+        <div class="split-visual-frame reveal" data-delay="1">
+          <div class="case-media-frame zoomable-container">
+            <img src={`${media}/00-start.webp`} alt="Opening screen: Noa at her desk, the deadline sign reads 23:59, and a 30-minute timer" class="case-media zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
+            <button class="zoom-button" aria-label="Zoom image" tabindex="-1">🔍</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- THE CHALLENGE -->
+  {challenge && (
+    <section class="wrap section" id="challenge" aria-labelledby="challenge-heading" style="padding-top: 2rem;">
+      <div class="split-alternating" style="flex-direction: row-reverse;">
+        <div class="split-text-block reveal" style="max-width: 650px;">
+          <p class="eyebrow">{challenge.eyebrow}</p>
+          <h2 id="challenge-heading">{challenge.heading}<span>.</span></h2>
+          <p style="font-size: 1.1rem; line-height: 1.65; margin-bottom: 1.5rem;" set:html={challenge.body} />
+          <div class="takeaway-box" style="margin-bottom: 2rem;">
+            <p style="font-size: 1.05rem;"><strong>{challenge.takeaway}</strong></p>
+          </div>
+        </div>
+        <div class="split-visual-frame reveal" data-delay="1" style="display: flex; flex-direction: column; justify-content: center;">
+          <span style="font-size: 0.75rem; font-weight: 800; color: var(--orange); text-transform: uppercase; letter-spacing: 0.06em;">Target Goals</span>
+          <h4 style="font-size: 1.25rem; margin: 0.5rem 0 1rem;">Design Requirements</h4>
+          {challenge.problems && (
+            <ul style="padding-left: 1.25rem; margin: 0; font-size: 1.05rem; line-height: 1.6; color: var(--ink);">
+              {challenge.problems.map((prob) => <li style="margin-bottom: 0.75rem;">{prob}</li>)}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- THE LEARNING SOLUTION -->
+  {learningSolution && (
+    <section class="wrap section" id="solution" aria-labelledby="solution-heading" style="padding-top: 2rem;">
+      <div class="split-alternating">
+        <div class="split-text-block reveal" style="max-width: 650px;">
+          <p class="eyebrow">{learningSolution.eyebrow}</p>
+          <h2 id="solution-heading">{learningSolution.heading}<span>.</span></h2>
+          <p style="font-size: 1.15rem; line-height: 1.65; color: var(--ink-muted);" set:html={learningSolution.context} />
+          <p style="font-size: 1.1rem; line-height: 1.65; margin-top: 1.5rem;" set:html={learningSolution.body} />
+        </div>
+        <div class="split-visual-frame reveal" data-delay="1">
+          <div class="case-media-frame zoomable-container">
+            <img src={`${media}/room1.webp`} alt="Ping, the holographic guide, speaking to the team in the Power Room" class="case-media zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
+            <button class="zoom-button" aria-label="Zoom image" tabindex="-1">🔍</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CONTENT STRATEGY: LAYERS TO ROOMS -->
+  {contentStrategy && (
+    <section class="wrap section" id="strategy" aria-labelledby="strategy-heading">
+      <div class="section-heading reveal">
+        <p class="eyebrow">{contentStrategy.eyebrow}</p>
+        <h2 id="strategy-heading">{contentStrategy.heading}<span>.</span></h2>
+        <p class="hook" style="font-size: 1.15rem; line-height: 1.65; max-width: 800px;" set:html={contentStrategy.body} />
+      </div>
+
+      {rooms && (
+        <div class="room-grid">
+          {rooms.map((room, index) => (
+            <article class="room-card reveal" data-delay={(index % 4) + 1}>
+              <div class="room-card-media zoomable-container">
+                <img src={room.image} alt={`${room.layer} puzzle: ${room.place}`} class="zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
+              </div>
+              <div class="room-card-body">
+                <p class="room-code">{room.code === '08' ? 'Finale' : `Layer ${room.code}`} · {room.layer}</p>
+                <h3>{room.place}</h3>
+                <p set:html={room.action} />
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      <div class="at-a-glance-grid decisions-grid" style="margin-top: 4.5rem;">
+        {contentStrategy.decisions.map((decision, index) => (
+          <article class="at-a-glance-card reveal" data-delay={index + 1}>
+            <h3 style="font-size: 1.1rem; color: var(--orange);">{decision.title}</h3>
+            <p style="font-size: 1rem; line-height: 1.6;" set:html={decision.body} />
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- THE LEARNING EXPERIENCE -->
+  {experience && (
+    <section class="wrap section" id="experience" aria-labelledby="experience-heading">
+      <div class="section-heading reveal">
+        <p class="eyebrow">{experience.eyebrow}</p>
+        <h2 id="experience-heading">{experience.heading}<span>.</span></h2>
+        {experience.body && <p class="hook" style="font-size: 1.15rem; line-height: 1.65; max-width: 800px;" set:html={experience.body} />}
+      </div>
+
+      <div class="reveal" style="margin-top: 3.5rem;">
+        <h3 class="exp-heading">{experience.interactiveVideo.heading}</h3>
+        <p class="exp-body" set:html={experience.interactiveVideo.body} />
+        <div class="case-media-frame">
+          <video class="case-video" controls playsinline preload="metadata" poster={`${media}/intro-film-poster.jpg`}>
+            <source src={`${media}/intro-film.mp4`} type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top: 5rem;">
+        <h3 class="exp-heading">{experience.learnPractice.heading}</h3>
+        <p class="exp-body" set:html={experience.learnPractice.body} />
+        <div class="case-media-frame zoomable-container">
+          <img src={`${media}/hub-progress.webp`} alt="The central hall mid-game: the Data Link and Network doors are marked as repaired" class="case-media zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
+          <button class="zoom-button" aria-label="Zoom image" tabindex="-1">🔍</button>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top: 5rem;">
+        <h3 class="exp-heading">{experience.knowledgeCheck.heading}</h3>
+        <p class="exp-body" set:html={experience.knowledgeCheck.body} />
+        <div class="room-strip">
+          {[
+            ['room3', 'Network layer: the Routing Center'],
+            ['room5', 'Session layer: the Switchboard'],
+            ['room6', 'Presentation layer: the Decoding Room'],
+            ['room7', 'Application layer: the Front Desk'],
+          ].map(([file, alt]) => (
+            <div class="case-media-frame zoomable-container">
+              <img src={`${media}/${file}.webp`} alt={alt} class="case-media zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top: 5rem;">
+        <h3 class="exp-heading">{experience.prioritization.heading}</h3>
+        <p class="exp-body" set:html={experience.prioritization.body} />
+        <div class="case-media-frame">
+          <video class="case-video" controls playsinline preload="metadata" poster={`${media}/layer4-video-poster.jpg`}>
+            <source src={`${media}/layer4-video.mp4`} type="video/mp4" />
+          </video>
+        </div>
+        <p class="media-caption">The Transport layer explainer, voiced and animated with AI.</p>
+      </div>
+
+      <div class="reveal" style="margin-top: 5rem;">
+        <h3 class="exp-heading">{experience.progression.heading}</h3>
+        <p class="exp-body" set:html={experience.progression.body} />
+        <div class="case-media-center" style="margin-top: 0;">
+          <div class="case-media-frame zoomable-container">
+            <img src={`${media}/09-victory.webp`} alt="Victory screen showing the file's journey through all seven layers" class="case-media zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
+            <button class="zoom-button" aria-label="Zoom image" tabindex="-1">🔍</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- TESTING & ITERATION -->
+  {iteration && (
+    <section class="wrap section" id="iteration" aria-labelledby="iteration-heading">
+      <div class="split-alternating">
+        <div class="split-text-block reveal" style="max-width: 650px;">
+          <p class="eyebrow">{iteration.eyebrow}</p>
+          <h2 id="iteration-heading">{iteration.heading}<span>.</span></h2>
+          <p style="font-size: 1.1rem; line-height: 1.65;" set:html={iteration.body} />
+        </div>
+        <div class="split-visual-frame reveal" data-delay="1">
+          <div class="case-media-frame zoomable-container">
+            <img src={`${media}/admin-panel.webp`} alt="Admin mode: jump to any room or screen, open all doors, mark layers as fixed and switch off the timer" class="case-media zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
+            <button class="zoom-button" aria-label="Zoom image" tabindex="-1">🔍</button>
+          </div>
+          <p class="media-caption">The admin mode we built for testing.</p>
+        </div>
+      </div>
+
+      <div class="findings-grid">
+        {iteration.findings.map((f, index) => (
+          <article class="finding-card reveal" data-delay={(index % 4) + 1}>
+            <h3>{f.title}</h3>
+            <p class="finding-label">What we found</p>
+            <p>{f.finding}</p>
+            <p class="finding-label change">What changed</p>
+            <p>{f.change}</p>
+          </article>
+        ))}
+      </div>
+
+      {iteration.takeaway && (
+        <div class="takeaway-box reveal" style="margin-top: 3rem; max-width: 800px;">
+          <p style="font-size: 1.05rem;"><strong>{iteration.takeaway}</strong></p>
+        </div>
+      )}
+    </section>
+  )}
+
+  <!-- AI WORKFLOW -->
+  {aiProduction && (
+    <section class="wrap section" id="ai" aria-labelledby="ai-heading">
+      <div class="section-heading reveal">
+        <p class="eyebrow">{aiProduction.eyebrow}</p>
+        <h2 id="ai-heading">{aiProduction.heading}<span>.</span></h2>
+        <p class="hook" style="font-size: 1.15rem; line-height: 1.65; max-width: 800px;" set:html={aiProduction.body} />
+      </div>
+
+      <div class="at-a-glance-grid ai-grid">
+        {aiProduction.cards.map((card, index) => (
+          <article class="at-a-glance-card reveal" data-delay={(index % 3) + 1}>
+            <span class="glance-icon" aria-hidden="true">{card.icon}</span>
+            <h3>{card.title}</h3>
+            <p set:html={card.body} />
+          </article>
+        ))}
+      </div>
+
+      <div class="reveal" style="margin-top: 5rem;">
+        <h3 class="exp-heading">From AI Concept to Final Scene</h3>
+        <p class="exp-body">Gemini set the structure, a round hall with seven doors. Claude was asked to keep it, but make it feel like a real escape room, not a generic cyber template.</p>
+        <div class="concept-row">
+          <figure>
+            <div class="case-media-frame zoomable-container">
+              <img src={`${media}/concept-gemini-1.webp`} alt="Gemini concept for the central hall, light version" class="case-media zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
+            </div>
+            <figcaption>Gemini concept · light</figcaption>
+          </figure>
+          <figure>
+            <div class="case-media-frame zoomable-container">
+              <img src={`${media}/concept-gemini-2.webp`} alt="Gemini concept for the central hall, dark version" class="case-media zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
+            </div>
+            <figcaption>Gemini concept · dark</figcaption>
+          </figure>
+          <figure>
+            <div class="case-media-frame zoomable-container">
+              <img src={`${media}/01-hub.webp`} alt="The final central hall in the game" class="case-media zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
+            </div>
+            <figcaption>Final hall in the game</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin: 4rem auto 0; max-width: 820px;">
+        <div class="case-media-frame zoomable-container">
+          <img src={`${media}/ping-character-sheet.webp`} alt="Ping's six-angle character sheet: front, three-quarter, profile and back views" class="case-media zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
+          <button class="zoom-button" aria-label="Zoom image" tabindex="-1">🔍</button>
+        </div>
+        <p class="media-caption">Ping's character sheet, designed with ChatGPT. The game shows the angle that matches the camera.</p>
+      </div>
+
+      <div class="reveal prompt-showcase">
+        <div>
+          <p class="eyebrow" style="margin-bottom: 0.75rem;">Prompting Techniques</p>
+          <h3 class="exp-heading">Instructional Design, Written as Prompts</h3>
+          <ul class="technique-list">
+            <li><strong>Audience analysis:</strong> "the audience is high-school students" shaped every example, like an assignment due at midnight.</li>
+            <li><strong>Clear boundaries:</strong> saying what we did not want, such as "no confetti or floating elements."</li>
+            <li><strong>Show, don't describe:</strong> reference images and a sample video set the style.</li>
+            <li><strong>Small before big:</strong> one sample screen, then a 20-second test, then the full video.</li>
+          </ul>
+        </div>
+        <blockquote class="prompt-quote">
+          <p class="prompt-quote-label">From one of our prompts to Claude (translated from Hebrew)</p>
+          <p>"Don't re-record, but I want the on-screen text to sound more human and less like Claude. It can be formal, I don't want it dumbed down, just not robotic like it is now."</p>
+        </blockquote>
+      </div>
+    </section>
+  )}
+
+  <!-- REFLECTION -->
+  {reflection && (
+    <section class="wrap section" id="reflection" aria-labelledby="reflection-heading" style="padding-top: 2rem;">
+      <div class="section-heading reveal">
+        <p class="eyebrow">{reflection.eyebrow}</p>
+        <h2 id="reflection-heading">{reflection.heading}<span>.</span></h2>
+        <p class="hook" style="font-size: 1.15rem; line-height: 1.65; max-width: 800px;" set:html={reflection.body} />
+      </div>
+      <div class="reveal" style="text-align: center; margin-top: 2.5rem;">
+        <a class="button button-primary" href={liveUrl} target="_blank" rel="noopener noreferrer">
+          Play the Escape Room <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  )}
+
+  {nextCase && (
+    <section class="wrap" style="padding: 2rem 0 5rem; text-align: center;">
+      <a class="button button-ghost" href={nextCase.href}>{nextCase.label} <span aria-hidden="true">→</span></a>
+    </section>
+  )}
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="image-lightbox" class="lightbox-modal" aria-hidden="true">
+    <div class="lightbox-backdrop" aria-label="Close modal"></div>
+    <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+      <button class="lightbox-close" aria-label="Close zoom">✕</button>
+      <img id="lightbox-image" src="" alt="Enlarged screenshot" />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero-split-layout { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
+  .hero-split-visual { display: flex; justify-content: center; align-items: center; }
+  @media (min-width: 900px) {
+    .hero-split-layout { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; }
+  }
+  .hero-frame { box-shadow: 0 24px 60px rgba(20, 13, 9, 0.18); }
+
+  .media-caption { text-align: center; margin: 1rem auto 0; max-width: 720px; font-size: 0.95rem; color: var(--ink-muted); }
+  .exp-heading { font-size: 1.25rem; margin-bottom: 0.5rem; }
+  .exp-body { font-size: 1.05rem; color: var(--ink-muted); margin-bottom: 1.5rem; max-width: 800px; line-height: 1.6; }
+
+  /* Layer → room map */
+  .room-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3rem; }
+  @media (min-width: 640px) { .room-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .room-grid { grid-template-columns: repeat(4, 1fr); } }
+  .room-card {
+    background: var(--paper-card, #fff);
+    border: 1px solid var(--line, rgba(26, 26, 26, 0.08));
+    border-radius: var(--radius-md, 14px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .room-card-media { aspect-ratio: 16 / 10; overflow: hidden; background: #0d0f12; cursor: zoom-in; }
+  .room-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+  .room-card:hover .room-card-media img { transform: scale(1.04); }
+  .room-card-body { padding: 1.25rem 1.25rem 1.5rem; }
+  .room-code { font-size: 0.75rem; font-weight: 800; color: var(--orange); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.35rem; }
+  .room-card h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+  .room-card-body p:last-child { font-size: 0.95rem; line-height: 1.55; color: var(--ink-muted); margin: 0; }
+
+  @media (min-width: 1100px) { .decisions-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .room-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (min-width: 1000px) { .room-strip { grid-template-columns: repeat(4, 1fr); } }
+
+  /* Testing & iteration */
+  .findings-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3.5rem; }
+  @media (min-width: 768px) { .findings-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .findings-grid { grid-template-columns: repeat(4, 1fr); } }
+  .finding-card {
+    background: var(--paper-card, #fff);
+    border: 1px solid var(--line, rgba(26, 26, 26, 0.08));
+    border-radius: var(--radius-md, 14px);
+    padding: 1.75rem 1.5rem;
+  }
+  .finding-card h3 { font-size: 1.1rem; margin: 0 0 1rem; }
+  .finding-card p { font-size: 0.97rem; line-height: 1.55; margin: 0 0 1rem; }
+  .finding-label { font-size: 0.72rem !important; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 0.3rem !important; }
+  .finding-label.change { color: var(--orange); }
+
+  /* AI workflow */
+  .ai-grid { margin-top: 1rem; }
+  .concept-row { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  @media (min-width: 900px) { .concept-row { grid-template-columns: repeat(3, 1fr); } }
+  .concept-row figure { margin: 0; }
+  .concept-row .case-media-frame { aspect-ratio: 16 / 9; }
+  .concept-row img { width: 100%; height: 100%; object-fit: cover; }
+  .concept-row figcaption { text-align: center; font-size: 0.9rem; color: var(--ink-muted); margin-top: 0.6rem; font-weight: 600; }
+
+  .prompt-showcase { display: grid; grid-template-columns: 1fr; gap: 2.5rem; margin-top: 5rem; align-items: center; }
+  @media (min-width: 960px) { .prompt-showcase { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; } }
+  .technique-list { padding-left: 1.25rem; margin: 1rem 0 0; }
+  .technique-list li { font-size: 1.02rem; line-height: 1.6; margin-bottom: 0.8rem; }
+  .prompt-quote {
+    margin: 0;
+    background: #16120f;
+    color: #f4efe8;
+    border-radius: var(--radius-md, 14px);
+    padding: 2.25rem 2rem;
+    border-left: 4px solid var(--orange);
+  }
+  .prompt-quote p { font-size: 1.1rem; line-height: 1.65; margin: 0; }
+  .prompt-quote .prompt-quote-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange); margin-bottom: 1rem; }
+</style>
+<script>
+  // Lightbox Implementation
+  const lightbox = document.getElementById('image-lightbox');
+  const lightboxImg = document.getElementById('lightbox-image');
+  const closeBtn = document.querySelector('.lightbox-close');
+  const backdrop = document.querySelector('.lightbox-backdrop');
+  const zoomables = document.querySelectorAll('.zoomable-image');
+  const zoomButtons = document.querySelectorAll('.zoom-button');
+  
+  let previouslyFocusedElement = null;
+
+  function openLightbox(src) {
+    previouslyFocusedElement = document.activeElement;
+    lightboxImg.src = src;
+    lightbox.setAttribute('aria-hidden', 'false');
+    lightbox.classList.add('is-open');
+    document.body.style.overflow = 'hidden'; // Prevent scrolling
+    closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightbox.classList.remove('is-open');
+    document.body.style.overflow = ''; 
+    if (previouslyFocusedElement) {
+      previouslyFocusedElement.focus();
+    }
+  }
+
+  // Bind click/keyboard events to zoomable images and buttons
+  zoomables.forEach(img => {
+    img.addEventListener('click', () => openLightbox(img.src));
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(img.src);
+      }
+    });
+  });
+
+  zoomButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const img = btn.previousElementSibling;
+      if (img && img.tagName === 'IMG') {
+        openLightbox(img.src);
+      }
+    });
+  });
+
+  // Close events
+  closeBtn?.addEventListener('click', closeLightbox);
+  backdrop?.addEventListener('click', closeLightbox);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+      closeLightbox();
+    }
+  });
+</script>
+
+<style>
+  /* FEEDBACK GRID */
+  .feedback-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .feedback-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+  }
+  .feedback-card {
+    background: var(--paper-card, #fafafa);
+    padding: 3rem 2.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--line, rgba(26,26,26,0.08));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+  .quote-icon {
+    font-family: var(--display);
+    font-size: 3.5rem;
+    line-height: 0.5;
+    color: var(--orange);
+    opacity: 0.4;
+    margin-bottom: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .feedback-quote {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--ink);
+    font-style: italic;
+    margin: 0 0 2.5rem 0;
+  }
+  .feedback-author {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+  }
+
+  /* SUBNAV REFINEMENT */
+  .custom-subnav {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+  }
+  .custom-subnav::-webkit-scrollbar {
+    display: none;
+  }
+  .custom-subnav li {
+    white-space: nowrap;
+  }
+  @media (min-width: 900px) {
+    .custom-subnav {
+      justify-content: center !important;
+      gap: 1.5rem !important;
+    }
+    .custom-subnav a {
+      font-size: 0.9rem !important;
+      padding: 0.5rem 0.2rem !important;
+    }
+  }
+  @media (min-width: 1024px) {
+    .custom-subnav {
+      gap: 2rem !important;
+    }
+    .custom-subnav a {
+      font-size: 0.95rem !important;
+    }
+  }
+
+  .case-media-frame {
+    background: var(--paper-card, #ffffff);
+    border: 1px solid var(--line, rgba(26, 26, 26, 0.08));
+    border-radius: var(--radius-md, 14px);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm, 0 4px 16px rgba(26, 26, 26, 0.03));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+  }
+  
+  .case-media {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+  
+  .case-media-wide {
+    width: 100%;
+    margin-top: 3.5rem;
+  }
+  
+  .case-media-center {
+    width: 90%;
+    max-width: 960px;
+    margin: 3.5rem auto 0;
+  }
+
+  .case-media-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  
+  @media (min-width: 768px) {
+    .case-media-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .case-video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: inherit;
+  }
+
+  /* Lightbox / Zoom Functionality */
+  .zoomable-container {
+    position: relative;
+    cursor: zoom-in;
+  }
+
+  .zoomable-image {
+    transition: transform 0.3s ease;
+  }
+  
+  .zoomable-image:focus {
+    outline: 2px solid var(--orange, #ff6b35);
+    outline-offset: -2px;
+  }
+
+  .zoom-button {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-in;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease;
+    pointer-events: none; /* Let the container handle the click */
+  }
+
+  .zoomable-container:hover .zoom-button {
+    opacity: 1;
+  }
+  
+  .zoomable-container:hover .zoomable-image {
+    transform: scale(1.02);
+  }
+
+  .lightbox-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .lightbox-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.9);
+    cursor: zoom-out;
+  }
+
+  .lightbox-content {
+    position: relative;
+    z-index: 10000;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .lightbox-content img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    object-fit: contain;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .lightbox-close:hover, .lightbox-close:focus {
+    opacity: 1;
+    outline: none;
+  }
+  
+  @media (min-width: 768px) {
+    .lightbox-close {
+      top: -20px;
+      right: -50px;
+    }
+  }
+</style>

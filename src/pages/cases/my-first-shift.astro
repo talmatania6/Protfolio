@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import { toolChips, glanceKind } from '../../data/glance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const caseEntry = await getEntry('cases', 'my-first-shift');
@@ -102,10 +103,10 @@ const storylineUrl =
     <div class="at-a-glance-grid">
       {
         glance.map((card, index) => (
-          <article class="at-a-glance-card reveal" data-delay={index + 1}>
+          <article class="at-a-glance-card glance-card reveal" data-kind={glanceKind(card.title)} data-delay={index + 1}>
             <span class="glance-icon" aria-hidden="true">{card.icon}</span>
             <h3>{card.title}</h3>
-            <p set:html={card.body} />
+            {card.title === 'Tools' ? (<ul class="glance-chips">{toolChips(card.body).map((tool) => <li>{tool}</li>)}</ul>) : (<p set:html={card.body} />)}
           </article>
         ))
       }
