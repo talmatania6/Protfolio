@@ -3020,3 +3020,18 @@ main .at-a-glance-section .glance-card[data-kind="role"] p br + br { display: no
 }
 [data-theme="dark"] .offscreen-tile span { background: #2c2644; }
 [data-theme="dark"] .px { border-color: #120f1c; }
+
+/* Hero sits a touch above true center so it reads as centred on screen. */
+.hero.cs-hero { padding-block: clamp(1rem, 2vh, 2rem) clamp(3.5rem, 10vh, 7.5rem); }
+
+/* Project cards: the whole card is clickable (the title link stretches over it). */
+.cs-card { position: relative; cursor: pointer; }
+.cs-card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.cs-card h3 a:focus-visible { outline: none; }
+.cs-card:has(h3 a:focus-visible) { outline: 3px solid var(--orange); outline-offset: 4px; }
