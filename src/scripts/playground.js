@@ -135,11 +135,15 @@ const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
       .map((o) => o.el);
     bodies = order.map((el, i) => {
       const size = el.offsetWidth;
-      const r = size * 0.54;
+      const tall = el.offsetHeight;
+      // Square tiles use their width; the wide "Drag me!" pill gets a
+      // circle that covers most of its length.
+      const r = Math.abs(size - tall) < 4 ? size * 0.54 : Math.max(size, tall) * 0.4;
       const columns = Math.max(1, Math.floor(width / (r * 2.4)));
       return {
         el,
         size,
+        tall,
         r,
         m: r * r,
         x: r + ((i % columns) + 0.5) * ((width - r * 2) / columns) + (Math.random() - 0.5) * 20,
@@ -257,8 +261,7 @@ const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
   const render = () => {
     bodies.forEach((b) => {
-      const half = b.size / 2;
-      b.el.style.transform = `translate3d(${(b.x - half).toFixed(1)}px, ${(b.y - half).toFixed(1)}px, 0) rotate(${(b.a * DEG).toFixed(1)}deg)`;
+      b.el.style.transform = `translate3d(${(b.x - b.size / 2).toFixed(1)}px, ${(b.y - b.tall / 2).toFixed(1)}px, 0) rotate(${(b.a * DEG).toFixed(1)}deg)`;
     });
   };
 
@@ -337,55 +340,6 @@ const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
     setup();
     wake();
   }, { threshold: 0.3 }).observe(zone);
-})();
-
-/* ---------------------------------------------------------------
-   3b. The "Drag me!" pill can be picked up and dropped anywhere
-       inside the footer pitch, like the stickers.
-   --------------------------------------------------------------- */
-(() => {
-  const hint = document.querySelector('.drag-hint');
-  const pitch = hint?.closest('.footer-pitch');
-  if (!hint || !pitch) return;
-  let dx = 0;
-  let dy = 0;
-  let start = null;
-
-  const place = (x, y, tilt) => {
-    hint.style.transform = `translate(${x}px, ${y}px) rotate(${tilt}deg)`;
-  };
-
-  hint.addEventListener('pointerdown', (event) => {
-    event.preventDefault();
-    try { hint.setPointerCapture(event.pointerId); } catch {}
-    start = { x: event.clientX - dx, y: event.clientY - dy };
-    hint.classList.add('is-grabbed');
-  });
-  hint.addEventListener('pointermove', (event) => {
-    if (!start) return;
-    const box = pitch.getBoundingClientRect();
-    const own = hint.getBoundingClientRect();
-    let x = event.clientX - start.x;
-    let y = event.clientY - start.y;
-    // Keep the pill inside the footer pitch.
-    const minX = dx - (own.left - box.left);
-    const maxX = dx + (box.right - own.right);
-    const minY = dy - (own.top - box.top);
-    const maxY = dy + (box.bottom - own.bottom);
-    x = Math.min(maxX, Math.max(minX, x));
-    y = Math.min(maxY, Math.max(minY, y));
-    dx = x;
-    dy = y;
-    place(dx, dy, 3);
-  });
-  const drop = () => {
-    if (!start) return;
-    start = null;
-    hint.classList.remove('is-grabbed');
-    place(dx, dy, -4);
-  };
-  hint.addEventListener('pointerup', drop);
-  hint.addEventListener('pointercancel', drop);
 })();
 
 /* ---------------------------------------------------------------

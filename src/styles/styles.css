@@ -2473,10 +2473,6 @@ main { position: relative; overflow-x: clip; }
 .decor-sticker.is-grabbed { cursor: grabbing; z-index: 3; }
 
 .drag-hint {
-  position: absolute;
-  right: 0;
-  bottom: 6px;
-  z-index: 1;
   padding: 0.5rem 1rem;
   border: 2px solid #1c1b22;
   border-radius: 999px;
@@ -2486,10 +2482,9 @@ main { position: relative; overflow-x: clip; }
   font-size: 0.95rem;
   font-weight: 700;
   color: #5b3fd6;
-  transform: rotate(-4deg);
   white-space: nowrap;
 }
-.footer-pitch:not(:has(.is-physics)) .drag-hint { display: none; }
+.sticker-zone:not(.is-physics) .drag-hint { display: none; }
 
 @media (max-width: 768px) {
   .js .footer-pitch { padding-bottom: 330px; }
@@ -2908,19 +2903,8 @@ main .at-a-glance-section .glance-card[data-kind="role"] p br + br { display: no
 .copy-email:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .copy-email.is-copied { background: var(--lime); }
 
-/* The "Drag me!" pill is draggable too. */
-.drag-hint {
-  z-index: 4;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-.drag-hint.is-grabbed {
-  cursor: grabbing;
-  box-shadow: 4px 8px 0 0 #8f73ff;
-  transition: box-shadow 0.2s ease;
-}
+/* The "Drag me!" pill is one of the physics stickers. */
+.drag-hint.is-grabbed { cursor: grabbing; box-shadow: 4px 8px 0 0 #8f73ff; z-index: 3; }
 
 /* =========================================================
    THEME TOGGLE + DARK MODE

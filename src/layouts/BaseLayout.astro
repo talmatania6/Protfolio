@@ -144,8 +144,8 @@ const navHref = (item: (typeof nav)[number]) =>
               </span>
             ))}
             {DECOR.map((d) => <span class={`sticker decor-sticker decor-${d.name}`} set:html={d.svg} />)}
+            <span class="sticker drag-hint" aria-hidden="true">👋 Drag me!</span>
           </div>
-          <span class="drag-hint" aria-hidden="true">👋 Drag me!</span>
         </div>
 
         <ul class="footer-contact">
