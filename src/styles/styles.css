@@ -2871,3 +2871,39 @@ main .at-a-glance-section .glance-card:is([data-kind="solution"], [data-kind="ou
   main .at-a-glance-section .at-a-glance-grid { grid-template-columns: 1fr; }
 }
 main .at-a-glance-section .glance-card[data-kind="role"] p br + br { display: none; }
+
+/* Copy-email button beside the footer email link */
+.footer-contact li:has(.copy-email) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--lav);
+  font-family: var(--display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+}
+.copy-email svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.copy-email:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
+.copy-email:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.copy-email.is-copied { background: var(--lime); }
