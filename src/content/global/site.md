@@ -1,6 +1,6 @@
 ---
 author: Tal Matania
-email: talmatania6@gmail.com
+email: hello@talmatania.dev
 linkedin: https://www.linkedin.com/in/tal-matania-2b0504354/
 behance: https://www.behance.net/TalMataniaDesigns
 cv: /assets/Tal-Matania-CV.pdf
