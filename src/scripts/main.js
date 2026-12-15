@@ -181,7 +181,24 @@
     }, { passive: true });
 
     backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Smooth scrolling can stop short when content above shifts while it
+      // runs (lazy images, reveals), leaving the hero cube half open. Keep
+      // nudging until the page really is at the top.
+      let tries = 0;
+      const goTop = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        tries += 1;
+      };
+      const check = () => {
+        if (window.scrollY <= 1 || tries >= 4) {
+          if (window.scrollY > 1) window.scrollTo({ top: 0, behavior: 'auto' });
+          return;
+        }
+        goTop();
+        setTimeout(check, 900);
+      };
+      goTop();
+      setTimeout(check, 900);
     });
   }
 

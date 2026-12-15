@@ -5,7 +5,7 @@
 // the brands' own icon files in public/assets/tools (Illustrator via
 // Wikimedia Commons, the rest from each company's site), lightly cleaned:
 // white backgrounds removed and the HeyGen wordmark cropped off. Claude's
-// mark is from Simple Icons; Higgsfield's app icon is from its site.
+// mark is from Simple Icons; Higgsfield's app icon and Lovable's mark are from their sites.
 // C# has no official logo file, so it keeps the familiar purple hexagon.
 
 export interface ToolIcon {
@@ -31,6 +31,7 @@ const ICONS: Record<string, ToolIcon> = {
   Antigravity: { short: 'Antigravity', src: '/assets/tools/antigravity.svg' },
   Claude: { short: 'Claude', src: '/assets/tools/claude.svg' },
   Higgsfield: { short: 'Higgsfield', src: '/assets/tools/higgsfield.webp' },
+  Lovable: { short: 'Lovable', src: '/assets/tools/lovable.svg' },
   Figma: {
     short: 'Figma',
     svg: `<svg viewBox="0 0 38 57"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>`,

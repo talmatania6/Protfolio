@@ -2907,3 +2907,132 @@ main .at-a-glance-section .glance-card[data-kind="role"] p br + br { display: no
 .copy-email:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
 .copy-email:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .copy-email.is-copied { background: var(--lime); }
+
+/* The "Drag me!" pill is draggable too. */
+.drag-hint {
+  z-index: 4;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.drag-hint.is-grabbed {
+  cursor: grabbing;
+  box-shadow: 4px 8px 0 0 #8f73ff;
+  transition: box-shadow 0.2s ease;
+}
+
+/* =========================================================
+   THEME TOGGLE + DARK MODE
+   Dark keeps the sticker language: light outlines on deep ink,
+   lavender tiles and the white cube stay bright like stickers.
+   ========================================================= */
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper-card);
+  box-shadow: 0 3px 0 var(--lav);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.theme-toggle:hover { transform: translateY(-2px) rotate(-6deg); box-shadow: 0 5px 0 var(--lav); }
+.theme-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121118;
+  --paper-card: #1c1a25;
+  --paper-soft: #241f36;
+  --paper-hover: #2c2644;
+  --ink: #f1eff8;
+  --ink-muted: #c3c0d0;
+  --ink-soft: #a29eb3;
+  --ink-display: #dcd9e6;
+  --orange: #a58cff;
+  --orange-hover: #b9a5ff;
+  --orange-soft: #2a2344;
+  --orange-border: #4d4185;
+  --orange-glow: rgba(165, 140, 255, 0.3);
+  --lav: #7b5ff0;
+  --lav-light: #3b3166;
+  --lav-bg: #1a1725;
+  --on-accent: #14121a;
+  --line: #2f2c3b;
+  --line-strong: #43404f;
+  --line-light: #262333;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 26px 60px rgba(0, 0, 0, 0.45);
+}
+[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .site-header.is-scrolled,
+[data-theme="dark"] .case-subnav { background: rgba(18, 17, 24, 0.9); }
+[data-theme="dark"] .site-header.is-scrolled { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }
+
+/* Surfaces that were hard-coded white */
+[data-theme="dark"] :is(
+  .button-ghost, .back-to-top, .tool-pill-list li, .cs-card, .cs-toolkit,
+  .contact-tile, .copy-email, .offscreen-tile, .glance-chips li,
+  main .at-a-glance-section .glance-card
+) { background: var(--paper-card); }
+[data-theme="dark"] .tag-pill-sm { background: var(--paper-soft); }
+[data-theme="dark"] .glance-chips li:nth-child(3n + 1) { background: #2a2344; }
+[data-theme="dark"] .glance-chips li:nth-child(3n + 2) { background: #26301a; }
+[data-theme="dark"] main .at-a-glance-section .glance-card:is([data-kind="solution"], [data-kind="outcome"]) {
+  background:
+    radial-gradient(circle, rgba(165, 140, 255, 0.16) 1.2px, transparent 1.5px) 0 0 / 18px 18px,
+    #201b33;
+}
+[data-theme="dark"] .glance-chips li { box-shadow: 0 2px 0 var(--lav); }
+[data-theme="dark"] main .at-a-glance-section .glance-card .glance-icon { box-shadow: 2px 3px 0 var(--lav); }
+
+/* Accent buttons: dark text on the lighter violet */
+[data-theme="dark"] :is(.button-primary, .button-dark, .button-primary:focus-visible) { color: #14121a; }
+[data-theme="dark"] .back-to-top:hover,
+[data-theme="dark"] .footer-contact a:hover .contact-tile,
+[data-theme="dark"] .cs-card:hover .cs-card-arrow { color: #14121a; }
+
+/* Text that was hard-coded dark */
+[data-theme="dark"] .drag-hint { border-color: var(--ink); }
+[data-theme="dark"] .is-reading .rw { color: #5d5a6b; }
+[data-theme="dark"] .status-pill { background: #1c2b15; border-color: #4c7d32; color: #b6ef8f; }
+
+/* Photo frames and the laptop read better with a light outline */
+[data-theme="dark"] .cs-avatar { border-color: var(--paper-card); }
+[data-theme="dark"] main .laptop,
+[data-theme="dark"] main .laptop::after,
+[data-theme="dark"] main :is(.room-strip, .concept-row, .case-media-grid) .case-media-frame:not(.phone-strip-frame) {
+  border-color: #3d3a4b;
+}
+[data-theme="dark"] main .laptop::after { background: #2c2644; }
+[data-theme="dark"] .cs-offscreen {
+  background:
+    radial-gradient(circle, rgba(165, 140, 255, 0.18) 1.3px, transparent 1.6px) 0 0 / 22px 22px,
+    linear-gradient(135deg, #221d35 0%, #1b1729 100%);
+  box-shadow: 0 8px 0 var(--lav);
+}
+[data-theme="dark"] .offscreen-tile span { background: #2c2644; }
+[data-theme="dark"] .px { border-color: #120f1c; }

@@ -230,7 +230,7 @@ about:
   hook: Instructional designer, learning technologist, and details-obsessed builder.
   greeting: "Nice to meet you — I’m Tal :)"
   body: >-
-    I’m an Instructional Designer and Learning Technologies student who loves turning complex content into clear, engaging, and interactive learning experiences.<br><br>My work sits at the intersection of instructional strategy, visual design, and development. I enjoy taking a project from content analysis and concept through design, build, and delivery.<br><br>I currently work as an Instructional Designer at Rambam Medical Center, where I create digital learning experiences for clinical environments and combine instructional thinking, AI tools, and hands-on development to make learning practical and accessible.
+    I’m an Instructional Designer and Learning Technologies student who loves turning complex content into clear, engaging, and interactive learning experiences.<br><br>My work sits at the intersection of instructional strategy, visual design, and development. I enjoy taking a project from content analysis and concept through design, build, and delivery.
   offScreen: "Pilates, good design, and an ongoing search for the perfect Asian dish :)"
   image: "/assets/about/profile-tal-portrait.webp"
 
@@ -247,7 +247,7 @@ toolkit:
       tools: [Figma, Adobe Illustrator, Canva]
     - icon: "💻"
       title: Development
-      tools: [Unity, C#, HTML, JavaScript, Antigravity, Claude]
+      tools: [Unity, C#, HTML, JavaScript, Antigravity, Claude, Lovable]
 
 cvBanner:
   heading: Let's build something great.
