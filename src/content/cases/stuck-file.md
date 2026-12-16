@@ -49,7 +49,7 @@ glance:
   - icon: 👤
     title: Role
     body: >-
-      <strong>Instructional Designer &amp; AI Developer</strong> (team of three)<br>
+      <strong>Instructional Designer &amp; AI Developer</strong><br>
       Learning design, puzzle and story design, AI-assisted development,
       narration, playtesting.
   - icon: 🛠️
