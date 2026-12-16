@@ -247,7 +247,7 @@ toolkit:
       tools: [Figma, Adobe Illustrator, Canva]
     - icon: "💻"
       title: Development
-      tools: [Unity, C#, HTML, JavaScript, Antigravity, Claude, Lovable]
+      tools: [Unity, C#, HTML, JavaScript, Antigravity, Claude, ChatGPT, Codex, Lovable]
 
 cvBanner:
   heading: Let's build something great.
