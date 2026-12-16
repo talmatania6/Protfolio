@@ -230,7 +230,7 @@ about:
   hook: Instructional designer, learning technologist, and details-obsessed builder.
   greeting: "Nice to meet you — I’m Tal :)"
   body: >-
-    I’m a very technical person, I’m good with people, and I’ve always had a passion for design. Instructional design is where all three meet, and the deeper I got into it, the more I loved it.<br><br>I’m in my final year of a Learning Technologies degree, and I learn by building: scenario-based modules in Storyline, games in Unity, and full learning experiences built with AI tools.<br><br>I’m looking for a role where I can keep reinventing myself, make a real contribution, and put all of my skills to work.
+    I’m a technical thinker with a creative mindset and a genuine interest in people. I’ve always loved understanding how things work, exploring new technologies, and finding ways to make ideas come to life.<br><br>Instructional design brings all of these interests together. I enjoy turning complex concepts into clear, engaging experiences, combining learning theory, design, and technology to create things that people actually enjoy using.<br><br>I’m a hands-on learner who loves experimenting, building, and figuring things out along the way. From interactive learning modules to Unity games and AI-powered projects, I’m always excited to explore what’s possible.
   offScreen: "Pilates, good design, and an ongoing search for the perfect Asian dish :)"
   image: "/assets/about/profile-tal-portrait.webp"
 
