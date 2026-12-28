@@ -42,4 +42,7 @@ glance:
     body: >-
       A streamlined instructional one-pager for aspiring creators aged 18–25.<br><br><strong>Zero-to-Edit:</strong> A simplified UX that enables beginners to master core editing logic and start their first project in a single session.<br><br><strong>Educational Scalability:</strong> A modular framework designed to grow and adapt to evolving video trends and software updates.
 
+nextCase:
+  href: /cases/stuck-file/
+  label: "Next Case Study: Stuck File"
 ---

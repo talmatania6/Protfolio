@@ -2,11 +2,12 @@
 import { getEntry } from 'astro:content';
 import { toolChips, glanceKind } from '../../data/glance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextCase from '../../components/NextCase.astro';
 import ImageComparison from '../../components/ImageComparison.astro';
 
 const entry = await getEntry('cases', 'video-editing');
 if (!entry) throw new Error('Missing src/content/cases/video-editing.md');
-const { meta, breadcrumb, tags, hero, subnav, glance } = entry.data;
+const { meta, breadcrumb, tags, hero, subnav, glance, nextCase } = entry.data;
 
 const figmaUrl =
   'https://www.figma.com/proto/EZmyaUxAYAYzfeio6mKMoR/%D7%A2%D7%A8%D7%95%D7%9A-%D7%90%D7%AA-%D7%96%D7%94?content-scaling=fixed&node-id=684-1004&page-id=0%3A1&scaling=contain&starting-point-node-id=684%3A1004&t=ZWP2p9uJAajpSygp-1&viewport=-537%2C-541%2C0.09';
@@ -313,6 +314,8 @@ const figmaUrl =
       </div>
     </div>
   </section>
+
+  <NextCase next={nextCase} />
 
   <style>
     /* Widen the max-width and increase slider proportions for better visibility */

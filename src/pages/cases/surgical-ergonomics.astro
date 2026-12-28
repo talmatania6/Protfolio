@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import { toolChips, glanceKind } from '../../data/glance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextCase from '../../components/NextCase.astro';
 
 const entry = await getEntry('cases', 'surgical-ergonomics');
 if (!entry) throw new Error('Missing src/content/cases/surgical-ergonomics.md');
@@ -324,6 +325,8 @@ const { meta, breadcrumb, tags, hero, subnav, glance, evidence, problem, challen
 
     </section>
   )}
+
+  <NextCase next={nextCase} />
 
   <!-- LIGHTBOX MODAL -->
   <div id="image-lightbox" class="lightbox-modal" aria-hidden="true">

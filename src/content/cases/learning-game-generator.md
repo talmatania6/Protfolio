@@ -52,5 +52,7 @@ glance:
     body: >-
       A synchronized two-sided system that connects an educator authoring environment with a learner-facing sorting game.
 
-
+nextCase:
+  href: /cases/video-editing/
+  label: "Next Case Study: Video Editing Website"
 ---

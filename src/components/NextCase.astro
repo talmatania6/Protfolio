@@ -1,0 +1,14 @@
+---
+// The "Next Case Study" button that closes every case page.
+// The link and label come from `nextCase` in src/content/cases/*.md.
+interface Props {
+  next?: { href: string; label: string };
+}
+const { next } = Astro.props;
+---
+
+{next && (
+  <section class="wrap next-case" style="padding: 2rem 0 5rem; text-align: center;">
+    <a class="button button-ghost" href={next.href}>{next.label} <span aria-hidden="true">→</span></a>
+  </section>
+)}

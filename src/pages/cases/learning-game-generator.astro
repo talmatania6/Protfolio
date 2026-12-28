@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import { toolChips, glanceKind } from '../../data/glance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextCase from '../../components/NextCase.astro';
 
 const entry = await getEntry('cases', 'learning-game-generator');
 if (!entry) throw new Error('Missing src/content/cases/learning-game-generator.md');
@@ -403,6 +404,8 @@ const { meta, breadcrumb, tags, hero, subnav, glance, nextCase } = entry.data;
 
 
   </section>
+
+  <NextCase next={nextCase} />
 
   <!-- LIGHTBOX MODAL -->
   <div id="image-lightbox" class="lightbox-modal" aria-hidden="true">

@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import { toolChips, glanceKind } from '../../data/glance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextCase from '../../components/NextCase.astro';
 
 const caseEntry = await getEntry('cases', 'my-first-shift');
 if (!caseEntry) {
@@ -356,6 +357,8 @@ const storylineUrl =
   )}
 
 
+
+  <NextCase next={nextCase} />
 
   <!-- LIGHTBOX MODAL -->
   <div id="image-lightbox" class="lightbox-modal" aria-hidden="true">

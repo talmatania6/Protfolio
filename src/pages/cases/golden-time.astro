@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import { toolChips, glanceKind } from '../../data/glance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextCase from '../../components/NextCase.astro';
 
 const entry = await getEntry('cases', 'golden-time');
 if (!entry) throw new Error('Missing src/content/cases/golden-time.md');
@@ -316,4 +317,6 @@ const { meta, breadcrumb, tags, hero, subnav, glance, impact, nextCase } = entry
 
 
   </section>
+
+  <NextCase next={nextCase} />
 </BaseLayout>

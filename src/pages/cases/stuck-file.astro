@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import { toolChips, glanceKind } from '../../data/glance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextCase from '../../components/NextCase.astro';
 
 const caseEntry = await getEntry('cases', 'stuck-file');
 if (!caseEntry) {
@@ -417,11 +418,7 @@ const media = '/assets/projects/stuck-file';
     </section>
   )}
 
-  {nextCase && (
-    <section class="wrap" style="padding: 2rem 0 5rem; text-align: center;">
-      <a class="button button-ghost" href={nextCase.href}>{nextCase.label} <span aria-hidden="true">→</span></a>
-    </section>
-  )}
+  <NextCase next={nextCase} />
 
   <!-- LIGHTBOX MODAL -->
   <div id="image-lightbox" class="lightbox-modal" aria-hidden="true">
