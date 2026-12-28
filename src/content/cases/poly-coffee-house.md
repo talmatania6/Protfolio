@@ -218,7 +218,7 @@ iteration:
     bugs that only an instructional designer would catch.
   findings:
     - title: The Core Rule Never Fired
-      finding: The AI's weights meant anyone who missed the allergy question failed anyway, so the rule decided nothing.
+      finding: In the first version, missing the allergy question already meant a score below 75, so the rule changed nothing.
       change: I rebalanced the points. Now missing only the allergy question scores 75 and still fails.
     - title: Questions That Tested Memory
       finding: Some answers repeated earlier chapters word for word.
@@ -261,9 +261,10 @@ closingReflection:
   heading: "What I Learned"
   body: >-
     This was my first unit taken all the way into an LMS. The key habit was
-    writing the spec before the code, so client changes never drifted. The
-    biggest lesson was the allergy rule: the AI's version looked correct and
-    still made the rule meaningless. Now I test every requirement with the
+    writing the spec before the code, so client changes never drifted. My
+    biggest lesson came from the allergy rule: the code AI wrote looked right,
+    but the rule had no effect until I tested it as a learner and fixed the
+    scoring. Now I test every requirement with the
     learner who should trigger it.
 
 nextCase:
