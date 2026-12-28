@@ -129,6 +129,6 @@ inUseToday:
       quote: "New waiters still need guidance on the floor, but they arrive with a much better starting point."
 
 nextCase:
-  href: /cases/surgical-ergonomics/
-  label: "Next Case Study: Surgical Ergonomics Companion"
+  href: /cases/poly-coffee-house/
+  label: "Next Case Study: Poly Coffee House"
 ---

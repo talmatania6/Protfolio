@@ -53,31 +53,9 @@ projects:
         network layers in 30 minutes, each puzzle asking them to do that
         layer's job. Designed and built with five generative AI tools.
 
-    - href: /cases/poly-coffee-house/
-      ariaLabel: Poly Coffee House Case Study
-      delay: 2
-      gradient: ["#f2c230", "#d9a514"]
-      previewImage: /assets/projects/poly-coffee-house/shutter.webp
-      badge: Microlearning · SCORM
-      cornerEmoji: "☕"
-      emojiRow: 🧾 💬 ✅
-      previewTitle: Poly Coffee House
-      previewBlurb: A 10-minute module for new coffee-counter staff.
-      footerLeft: Claude Code + Moodle
-      footerRight: Scenario-Based Learning
-      tags:
-        - { label: SCORM 1.2 · Moodle, highlight: true }
-        - { label: Frontline Onboarding }
-        - { label: AI-Assisted Development }
-      title: "Poly Coffee House: Take the Order, Don't Guess"
-      description: >-
-        A mobile-first microlearning module that teaches new counter staff to
-        ask instead of guess, check for allergies and read the order back. One
-        scored scenario, with name, answers and pass status reported to Moodle.
-
     - href: /cases/my-first-shift/
       ariaLabel: My First Shift Case Study
-      delay: 1
+      delay: 2
       gradient: ["#221a15", "#140d09"]
       previewImage: /assets/images/my-first-shift-hero.png
       badge: Simulation · E-Learning
@@ -96,6 +74,28 @@ projects:
         A realistic scenario-based onboarding experience that prepares new restaurant
         waiters to handle service situations, prioritize tasks, and build confidence
         before their first live shifts.
+
+    - href: /cases/poly-coffee-house/
+      ariaLabel: Poly Coffee House Case Study
+      delay: 1
+      gradient: ["#f2c230", "#d9a514"]
+      previewImage: /assets/projects/poly-coffee-house/shutter.webp
+      badge: Microlearning · SCORM
+      cornerEmoji: "☕"
+      emojiRow: 🧾 💬 ✅
+      previewTitle: Poly Coffee House
+      previewBlurb: A 10-minute module for new coffee-counter staff.
+      footerLeft: Claude Code + Moodle
+      footerRight: Scenario-Based Learning
+      tags:
+        - { label: SCORM 1.2 · Moodle, highlight: true }
+        - { label: Frontline Onboarding }
+        - { label: AI-Assisted Development }
+      title: "Poly Coffee House: Take the Order, Don't Guess"
+      description: >-
+        A mobile-first microlearning module that teaches new counter staff to
+        ask instead of guess, check for allergies and read the order back. One
+        scored scenario, with name, answers and pass status reported to Moodle.
 
     - href: /cases/surgical-ergonomics/
       ariaLabel: Surgical Ergonomics Case Study

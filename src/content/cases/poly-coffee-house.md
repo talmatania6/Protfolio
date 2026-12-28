@@ -268,6 +268,6 @@ closingReflection:
     learner who should trigger it.
 
 nextCase:
-  href: /cases/my-first-shift/
-  label: "Next Case Study: My First Shift"
+  href: /cases/surgical-ergonomics/
+  label: "Next Case Study: Surgical Ergonomics Companion"
 ---

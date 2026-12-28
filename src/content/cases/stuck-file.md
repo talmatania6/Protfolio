@@ -239,6 +239,6 @@ closingReflection:
     would set up version control with the team from day one.
 
 nextCase:
-  href: /cases/poly-coffee-house/
-  label: "Next Case Study: Poly Coffee House"
+  href: /cases/my-first-shift/
+  label: "Next Case Study: My First Shift"
 ---
