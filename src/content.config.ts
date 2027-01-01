@@ -284,6 +284,19 @@ const cases = defineCollection({
       image: z.string(),
     })).optional(),
 
+    /** Rambam Student Guide: one phone screenshot per tool in the app. */
+    screens: z.object({
+      eyebrow: z.string(),
+      heading: z.string(),
+      body: z.string(),
+      items: z.array(z.object({
+        title: z.string(),
+        body: z.string(),
+        image: z.string(),
+        alt: z.string(),
+      })),
+    }).optional(),
+
     /** A design-review section: intro plus finding → change cards. */
     iteration: z.object({
       eyebrow: z.string(),

@@ -268,6 +268,6 @@ closingReflection:
     learner who should trigger it.
 
 nextCase:
-  href: /cases/surgical-ergonomics/
-  label: "Next Case Study: Surgical Ergonomics Companion"
+  href: /cases/rambam-student-guide/
+  label: "Next Case Study: Rambam Student Guide"
 ---

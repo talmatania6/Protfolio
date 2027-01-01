@@ -97,9 +97,31 @@ projects:
         ask instead of guess, check for allergies and read the order back. One
         scored scenario, with name, answers and pass status reported to Moodle.
 
+    - href: /cases/rambam-student-guide/
+      ariaLabel: Rambam Student Guide Case Study
+      delay: 2
+      gradient: ["#a3005c", "#5c0a45"]
+      previewImage: /assets/projects/rambam-student-guide/hero.webp
+      badge: Performance Support · App
+      cornerEmoji: "🎓"
+      emojiRow: 📋 💬 🧾
+      previewTitle: Rambam Student Guide
+      previewBlurb: Rights, pay and first steps for student employees.
+      footerLeft: Claude + Lovable
+      footerRight: Performance Support
+      tags:
+        - { label: Claude + Lovable, highlight: true }
+        - { label: Employee Onboarding }
+        - { label: UX Writing }
+      title: "Rambam Student Guide: Your Rights in One App"
+      description: >-
+        A mobile-first guide that helps students employed at Rambam find out
+        what they are entitled to, understand their payslip and know what to
+        do next. My own initiative, built solo with Claude and Lovable.
+
     - href: /cases/surgical-ergonomics/
       ariaLabel: Surgical Ergonomics Case Study
-      delay: 2
+      delay: 1
       gradient: ["#101c24", "#081016"]
       previewImage: /assets/projects/surgical-ergonomics/intro-ergo.png
       badge: Rambam Medical Center
@@ -119,7 +141,7 @@ projects:
 
     - href: /cases/learning-game-generator/
       ariaLabel: Plane It Right Case Study
-      delay: 1
+      delay: 2
       gradient: ["#1f1d1a", "#111110"]
       previewImage: /assets/projects/plane-it-right/intro-plane-it-right.png
       badge: Flagship Platform
@@ -141,7 +163,7 @@ projects:
 
     - href: /cases/video-editing/
       ariaLabel: Video Editing Case Study
-      delay: 2
+      delay: 1
       gradient: ["#1d1726", "#0d0914"]
       previewImage: /assets/projects/plane-it-right/planeitright-ui-hero.png
       badge: Instructional One-Pager
