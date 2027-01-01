@@ -1,0 +1,52 @@
+---
+// The "AI Workflow" section: intro beside one image, then a card per step.
+// Copy comes from `aiProduction` in src/content/cases/*.md.
+interface Props {
+  data?: {
+    eyebrow: string;
+    heading: string;
+    /** inline HTML */
+    body: string;
+    cards: { icon: string; title: string; body: string }[];
+  };
+  image: string;
+  alt: string;
+  caption: string;
+}
+const { data, image, alt, caption } = Astro.props;
+---
+
+{data && (
+  <section class="wrap section" id="ai" aria-labelledby="ai-heading" style="padding-top: 4rem;">
+    <div class="ai-intro">
+      <div class="section-heading reveal">
+        <p class="eyebrow">{data.eyebrow}</p>
+        <h2 id="ai-heading">{data.heading}<span>.</span></h2>
+        <p class="ai-body" set:html={data.body} />
+      </div>
+      <figure class="reveal" data-delay="1">
+        <img src={image} alt={alt} class="zoomable-image" loading="lazy" decoding="async" tabindex="0" />
+        <figcaption>{caption}</figcaption>
+      </figure>
+    </div>
+    <div class="at-a-glance-grid">
+      {data.cards.map((card, index) => (
+        <article class="at-a-glance-card reveal" data-delay={(index % 3) + 1}>
+          <span class="glance-icon" aria-hidden="true">{card.icon}</span>
+          <h3>{card.title}</h3>
+          <p set:html={card.body} />
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .ai-intro { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; margin-bottom: 3rem; }
+  @media (min-width: 960px) { .ai-intro { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .ai-body { font-size: 1.15rem; line-height: 1.65; color: var(--ink-muted); margin: 0; }
+  .ai-intro .section-heading { margin: 0; max-width: none; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; cursor: zoom-in; }
+  figcaption { margin-top: 0.9rem; text-align: center; font-size: 0.95rem; color: var(--ink-muted); }
+</style>

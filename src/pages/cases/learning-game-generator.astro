@@ -2,11 +2,12 @@
 import { getEntry } from 'astro:content';
 import { toolChips, glanceKind } from '../../data/glance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AiWorkflow from '../../components/AiWorkflow.astro';
 import NextCase from '../../components/NextCase.astro';
 
 const entry = await getEntry('cases', 'learning-game-generator');
 if (!entry) throw new Error('Missing src/content/cases/learning-game-generator.md');
-const { meta, breadcrumb, tags, hero, subnav, glance, nextCase } = entry.data;
+const { meta, breadcrumb, tags, hero, subnav, glance, aiProduction, nextCase } = entry.data;
 ---
 
 <BaseLayout
@@ -375,11 +376,18 @@ const { meta, breadcrumb, tags, hero, subnav, glance, nextCase } = entry.data;
     </div>
   </section>
 
+  <AiWorkflow
+    data={aiProduction}
+    image="/assets/projects/plane-it-right/intro-plane-it-right.png"
+    alt="The opening screen of Plane It Right, an airport luggage-sorting game"
+    caption="The opening screen of the game."
+  />
+
   <!-- THE LEARNING EXPERIENCE (VIDEO) -->
   <section class="wrap section" id="experience" aria-labelledby="exp-heading" style="padding-bottom: 6rem;">
     <div class="split-layout video-split" style="align-items: center;">
       <div class="split-text-block reveal">
-        <p class="eyebrow">06 / End-to-End Walkthrough</p>
+        <p class="eyebrow">07 / End-to-End Walkthrough</p>
         <h2 id="exp-heading">From Authoring to Play<span>.</span></h2>
         <p style="font-size: 1.15rem; line-height: 1.65; color: var(--ink-muted);">
           The final learning experience begins in the authoring system, where educators define content and publish a game. From there, learners enter the game code, access the correct content, and play through the sorting experience while receiving feedback. This end-to-end flow demonstrates how instructional design, AI-assisted authoring, and technical development come together in one product.

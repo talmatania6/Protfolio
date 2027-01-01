@@ -37,6 +37,7 @@ subnav:
   - { href: "#strategy", label: Content Strategy }
   - { href: "#just-in-time", label: QR Access }
   - { href: "#experience", label: The Learning Experience }
+  - { href: "#ai", label: AI Workflow }
 
 glance:
   - icon: 👤
@@ -152,13 +153,30 @@ justInTime:
   followUp: >-
     See it. Scan it. Apply it.
 
-visualGuide:
-  eyebrow: 07 / Media & AI Production
-  heading: Media & AI Production
+aiProduction:
+  eyebrow: 07 / AI Workflow
+  heading: One Guide, One Voice, One App
   body: >-
-    To create a consistent learning experience, I combined real clinical footage with AI-supported media production. The illustrated guide was animated and voiced using HeyGen, while the instructional videos were edited in Camtasia with narration, subtitles and focused visual sequencing.<br><br>The guide character was not used only as a decorative element. It created continuity across the app and helped connect multiple short videos into one recognizable learning experience.
-  impact: >-
-    I also developed the web application that delivers the learning content, using AI-assisted coding to translate the instructional concept and interface design into a working digital product.
+    I combined real clinical footage with AI-supported production. The
+    illustrated guide was not only decoration. <strong>It gave the app
+    continuity</strong> and connected many short videos into one recognizable
+    learning experience.
+  cards:
+    - icon: "🎨"
+      title: Gemini + HeyGen · The Guide
+      body: >-
+        I created the illustrated character with Gemini, then animated it in
+        HeyGen.
+    - icon: "🎙️"
+      title: Google AI Studio · Narration
+      body: >-
+        I produced the narration for all the videos, then edited them in
+        Camtasia with subtitles and focused visual sequencing.
+    - icon: "💻"
+      title: Antigravity · The App
+      body: >-
+        I started by describing the app in words. Antigravity helped me turn
+        that description into a working product.
 
 reflection:
   eyebrow: 08 / Reflection

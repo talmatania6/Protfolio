@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import { toolChips, glanceKind } from '../../data/glance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AiWorkflow from '../../components/AiWorkflow.astro';
 import NextCase from '../../components/NextCase.astro';
 
 const caseEntry = await getEntry('cases', 'my-first-shift');
@@ -25,7 +26,8 @@ const {
   experience, 
   assessment,
   inUseToday,
-  nextCase 
+  aiProduction,
+  nextCase
 } = caseEntry.data;
 
 const storylineUrl =
@@ -316,6 +318,13 @@ const storylineUrl =
 
     </section>
   )}
+
+  <AiWorkflow
+    data={aiProduction}
+    image="/assets/images/my-first-shift-scenario-knowledge-check.png"
+    alt="A scenario question in Hebrew beside an image of two guests at a restaurant table, labeled as created with AI"
+    caption="A real table, with guests added by AI."
+  />
 
   <!-- IN USE TODAY -->
   {inUseToday && (

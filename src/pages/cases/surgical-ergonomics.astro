@@ -2,11 +2,12 @@
 import { getEntry } from 'astro:content';
 import { toolChips, glanceKind } from '../../data/glance';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AiWorkflow from '../../components/AiWorkflow.astro';
 import NextCase from '../../components/NextCase.astro';
 
 const entry = await getEntry('cases', 'surgical-ergonomics');
 if (!entry) throw new Error('Missing src/content/cases/surgical-ergonomics.md');
-const { meta, breadcrumb, tags, hero, subnav, glance, evidence, problem, challenge, learningSolution, contentStrategy, experience, justInTime, visualGuide, reflection, nextCase } = entry.data;
+const { meta, breadcrumb, tags, hero, subnav, glance, evidence, problem, challenge, learningSolution, contentStrategy, experience, justInTime, aiProduction, reflection, nextCase } = entry.data;
 ---
 
 <BaseLayout
@@ -292,26 +293,12 @@ const { meta, breadcrumb, tags, hero, subnav, glance, evidence, problem, challen
   )}
 
 
-  <!-- THE VISUAL GUIDE -->
-  {visualGuide && (
-    <section class="wrap section" id="guide" aria-labelledby="guide-heading" style="padding-top: 4.5rem;">
-      <div class="split-layout">
-        <div class="split-text-block reveal">
-          <p class="eyebrow">{visualGuide.eyebrow}</p>
-          <h2 id="guide-heading">{visualGuide.heading}<span>.</span></h2>
-          <p style="font-size: 1.15rem; line-height: 1.65; margin-bottom: 1.5rem; color: var(--ink-muted);" set:html={visualGuide.body} />
-          <p style="font-size: 1.1rem; line-height: 1.65;" set:html={visualGuide.impact} />
-        </div>
-        
-        <div class="split-visual-frame reveal" data-delay="1">
-          <div class="naked-media zoomable-container" style="max-width: 320px; width: 100%;">
-            <img src="/assets/projects/surgical-ergonomics/surgical-ergonomics-heygen-avatar.png" alt="AI Visual Guide Character" class="case-media zoomable-image" loading="lazy" decoding="async" tabindex="0" aria-label="Zoom image" />
-            <button class="zoom-button" aria-label="Zoom image" tabindex="-1">🔍</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
+  <AiWorkflow
+    data={aiProduction}
+    image="/assets/projects/surgical-ergonomics/surgical-ergonomics-heygen-avatar.png"
+    alt="The illustrated guide, a surgeon in blue scrubs, being animated in HeyGen"
+    caption="The guide character in HeyGen, with the script beside it."
+  />
 
   <!-- REFLECTION -->
   {reflection && (

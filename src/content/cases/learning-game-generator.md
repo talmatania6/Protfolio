@@ -36,6 +36,7 @@ subnav:
   - { href: "#solution", label: Educator Solution }
   - { href: "#instructional-design", label: Learner Solution }
   - { href: "#ai-development", label: "AI & Development" }
+  - { href: "#ai", label: AI Workflow }
   - { href: "#experience", label: The Learning Experience }
 
 glance:
@@ -51,6 +52,29 @@ glance:
     title: Solution
     body: >-
       A synchronized two-sided system that connects an educator authoring environment with a learner-facing sorting game.
+
+aiProduction:
+  eyebrow: "06 / AI Workflow"
+  heading: "AI in the Process and in the Product"
+  body: >-
+    AI had two different jobs in this project. It helped me <strong>create
+    the visuals</strong> while I was building, and it is also
+    <strong>part of the product</strong>, where it helps teachers write
+    content.
+  cards:
+    - icon: "🖼️"
+      title: In the Process · Images
+      body: >-
+        I used AI to create images for the project.
+    - icon: "🎨"
+      title: In the Process · Design
+      body: >-
+        AI also helped me design the look of the project.
+    - icon: "⚙️"
+      title: In the Product · Gemini API
+      body: >-
+        When a teacher asks for an idea, the Gemini API suggests an item that
+        fits the game's topic and category. The teacher decides what to keep.
 
 nextCase:
   href: /cases/video-editing/

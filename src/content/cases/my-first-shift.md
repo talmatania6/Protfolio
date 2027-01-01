@@ -30,6 +30,7 @@ subnav:
   - { href: "#strategy", label: Content Strategy }
   - { href: "#experience", label: The Learning Experience }
   - { href: "#assessment", label: Assessment }
+  - { href: "#ai", label: AI Workflow }
 
 glance:
   - icon: 👤
@@ -114,8 +115,33 @@ assessment:
     After completing the full Service Cycle, learners unlock a final certification assessment designed to check their understanding of the restaurant’s core service standards.
   techOutput: "Built in Articulate Storyline 360 · PC · SCORM 2004"
 
+aiProduction:
+  eyebrow: "07 / AI Workflow"
+  heading: "AI Where a Camera Could Not Go"
+  body: >-
+    I could not photograph real guests for every situation, so I photographed
+    the restaurant's tables empty and <strong>used AI to add the
+    people.</strong> The scenes stay true to the real restaurant, and the
+    images are labeled as AI-generated inside the module.
+  cards:
+    - icon: "✍️"
+      title: ChatGPT · Writing
+      body: >-
+        Helped me write the scripts, the questions and the feedback learners
+        get on their answers.
+    - icon: "🖼️"
+      title: AI Images · Situations
+      body: >-
+        Turned my photos of empty tables into service situations, such as
+        guests finishing their first course.
+    - icon: "🎬"
+      title: ChatGPT + HeyGen · Videos
+      body: >-
+        I created a character in ChatGPT, then used HeyGen to turn it into two
+        complete narrated videos for the end of the module.
+
 inUseToday:
-  eyebrow: "07 / IN USE TODAY"
+  eyebrow: "08 / IN USE TODAY"
   heading: "From Training Module to Real Onboarding"
   body: >-
     Today, My First Shift is part of the restaurant’s onboarding process for new waitstaff.<br><br>New trainees are required to complete the full learning experience before beginning their first live shifts, giving them an opportunity to become familiar with the restaurant’s service flow before applying it on the floor.
