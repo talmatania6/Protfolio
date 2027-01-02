@@ -78,7 +78,9 @@ const storylineUrl =
       </div>
       
       <div class="hero-split-visual reveal" data-delay="1">
-        <img src="/assets/images/computer-my-first-shift.png" alt="My First Shift - Interactive Storyline Experience Hero mockup" style="width: 100%; max-width: 1000px; height: auto; display: block;" />
+        <div class="case-media-frame hero-frame">
+          <img src="/assets/images/my-first-shift-opening.webp" width="1378" height="772" alt="The opening screen of My First Shift: the restaurant bar and set tables, with a button to start the shift" class="case-media" />
+        </div>
       </div>
     </div>
   </header>
@@ -380,30 +382,11 @@ const storylineUrl =
 </BaseLayout>
 
 <style>
-  .hero-split-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    align-items: center;
-  }
-  .hero-split-visual {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-  }
+  .hero-split-layout { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; padding-bottom: 2rem; }
+  .hero-split-visual { display: flex; justify-content: center; align-items: center; }
+  .hero-split-visual .case-media { height: auto; }
   @media (min-width: 900px) {
-    .hero-split-layout {
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 5rem;
-    }
-    .hero-split-visual img {
-      transform: scale(1.18);
-      transform-origin: left center;
-    }
+    .hero-split-layout { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; }
   }
 </style>
 <script>
