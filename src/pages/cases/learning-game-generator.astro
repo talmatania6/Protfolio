@@ -57,8 +57,13 @@ const { meta, breadcrumb, tags, hero, subnav, glance, aiProduction, nextCase } =
       </div>
       
       <div class="hero-split-visual reveal" data-delay="1">
-        <div class="case-media-frame hero-frame">
-          <img src="/assets/projects/plane-it-right/hero.webp" width="1598" height="891" alt="The opening screen of Plane It Right: an airport terminal with a pilot pointing at a board where learners enter a game code" class="case-media" />
+        <div class="hero-duo">
+          <div class="case-media-frame hero-frame duo-editor">
+            <img src="/assets/projects/plane-it-right/hero-editor.webp" width="1598" height="892" alt="The educator's editor: game name, instructions, feedback and the categories of a sorting game" class="case-media" />
+          </div>
+          <div class="case-media-frame hero-frame duo-game">
+            <img src="/assets/projects/plane-it-right/hero-game.webp" width="1598" height="892" alt="The learner's opening screen: an airport terminal with a pilot pointing at a board where a game code is entered" class="case-media" />
+          </div>
         </div>
       </div>
     </div>
@@ -426,6 +431,11 @@ const { meta, breadcrumb, tags, hero, subnav, glance, aiProduction, nextCase } =
   .hero-split-layout { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; padding-bottom: 2rem; }
   .hero-split-visual { display: flex; justify-content: center; align-items: center; }
   .hero-split-visual .case-media { height: auto; }
+  /* Two laptops: the editor behind, the game in front */
+  .hero-duo { width: 100%; display: flex; flex-direction: column; padding-inline: 2%; }
+  main .hero-duo .case-media-frame:not(.phone-strip-frame) { padding: 9px; border-radius: 16px 16px 8px 8px; }
+  .duo-editor { width: 74%; align-self: flex-end; }
+  .duo-game { width: 74%; margin-top: -27%; z-index: 1; }
   @media (min-width: 900px) {
     .hero-split-layout { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; }
   }
