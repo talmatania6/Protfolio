@@ -165,7 +165,7 @@ projects:
       ariaLabel: Video Editing Case Study
       delay: 1
       gradient: ["#1d1726", "#0d0914"]
-      previewImage: /assets/projects/plane-it-right/planeitright-ui-hero.png
+      previewImage: /assets/projects/video-editing/final-hero.webp
       badge: Instructional One-Pager
       cornerEmoji: "🎬"
       emojiRow: 🎞️ 📐 ✂️

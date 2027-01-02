@@ -6,7 +6,7 @@ meta:
   ogTitle: Video Editing Website for Aspiring Creators — Tal Matania
   ogDescription: >-
     A dedicated instructional One-Pager designed for the next generation of digital storytellers, transforming the daunting world of video editing into a streamlined, single-scroll mastery journey.
-  ogImage: /assets/projects/video-editing/placeholder-hero.png
+  ogImage: /assets/projects/video-editing/share.jpg
 
 breadcrumb: Video Editing Website
 
