@@ -18,7 +18,7 @@ const { meta, breadcrumb, tags, hero, subnav, glance, aiProduction, nextCase } =
   ogDescription={meta.ogDescription}
   ogImage={meta.ogImage}
 >
-  <!-- CASE HERO HEADER (LEFT-ALIGNED, DUAL MOCKUPS) -->
+  <!-- CASE HERO HEADER (LEFT-ALIGNED) -->
   <header class="wrap" id="overview" aria-labelledby="case-title" style="padding-top: 2.5rem; text-align: left;">
     <div class="hero-split-layout">
       <div class="hero-split-text reveal">
@@ -57,13 +57,8 @@ const { meta, breadcrumb, tags, hero, subnav, glance, aiProduction, nextCase } =
       </div>
       
       <div class="hero-split-visual reveal" data-delay="1">
-        <div class="dual-mockup-container">
-          <div class="mockup-player-wrapper">
-            <img class="mockup-player" src="/assets/projects/plane-it-right/plane-it-right-player-mockup.png" alt="Plane It Right Player Interface" />
-          </div>
-          <div class="mockup-editor-wrapper">
-            <img class="mockup-editor" src="/assets/projects/plane-it-right/plane-it-right-editor-mockup.png" alt="Plane It Right Editor Interface" />
-          </div>
+        <div class="case-media-frame hero-frame">
+          <img src="/assets/projects/plane-it-right/hero.webp" width="1598" height="891" alt="The opening screen of Plane It Right: an airport terminal with a pilot pointing at a board where learners enter a game code" class="case-media" />
         </div>
       </div>
     </div>
@@ -428,60 +423,11 @@ const { meta, breadcrumb, tags, hero, subnav, glance, aiProduction, nextCase } =
 
 <style>
   /* HERO LAYOUT */
-  .hero-split-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    align-items: center;
-  }
-  .hero-split-visual {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
-  
-  .dual-mockup-container {
-    position: relative;
-    width: 100%;
-    max-width: 760px; /* Made slightly larger */
-    aspect-ratio: 1.25 / 1;
-    margin: 0 auto;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-  }
-  
-  .mockup-player-wrapper {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 72%; /* Increased */
-    z-index: 1; /* Moved to back */
-  }
-
-  .mockup-editor-wrapper {
-    position: absolute;
-    bottom: -2%;
-    right: 0;
-    width: 65%; /* Increased */
-    z-index: 2; /* Moved to front */
-  }
-  
-  .mockup-editor, .mockup-player {
-    width: 100%;
-    display: block;
-    background: transparent;
-  }
-
+  .hero-split-layout { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; padding-bottom: 2rem; }
+  .hero-split-visual { display: flex; justify-content: center; align-items: center; }
+  .hero-split-visual .case-media { height: auto; }
   @media (min-width: 900px) {
-    .hero-split-layout {
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 3rem;
-    }
+    .hero-split-layout { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; }
   }
 
   /* SYSTEM FLOW LAYOUT */
